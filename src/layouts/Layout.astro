@@ -45,6 +45,8 @@ const jsonLd = schema.length > 0 && JSON.stringify({ '@context': 'https://schema
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- ページ切り替えで本文が出そろう前に描画が始まると、本文のアニメーションが付かないため、main まで描画を待つ -->
+    <link rel="expect" href="#main" blocking="render" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     {site.feed && home && <link rel="alternate" type="application/atom+xml" title={site.title} href={new URL('atom.xml', home).href} />}
     <meta name="description" content={description} />
@@ -100,7 +102,7 @@ const jsonLd = schema.length > 0 && JSON.stringify({ '@context': 'https://schema
     <Header />
     <div class="page">
       <Sidebar />
-      <main>
+      <main id="main">
         <div class="hero-text"><p>{site.subtitle}</p><h1>{heading}</h1></div>
         <slot />
         <Footer />

@@ -77,7 +77,7 @@ export async function ogImage({ data: { og_image, cover } }: Post): Promise<OgIm
   return { src: (await getImage({ src: img, width, height, format: 'jpeg' })).src, width, height };
 }
 
-// Markdown 本文から見出し・目次・画像・記号を除いた地の文を取り出す
+// Markdown 本文から見出し・目次・画像・記号を除いた地の文を取り出す(&nbsp; などの文字参照は文字に戻す)
 export function plainText(body = '') {
   return body
     .replace(/^[ \t]*`{3}[^`\n]*\n[\s\S]*?^[ \t]*`{3}/gm, ' ')
@@ -87,6 +87,12 @@ export function plainText(body = '') {
     .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
     .replace(/^#{1,6}\s.*$/gm, ' ')
     .replace(/[*`~>]/g, '')
+    .replace(/&(nbsp|amp|lt|gt|quot|apos|#\d+|#x[\da-f]+);/gi, (_, e: string) => {
+      const named: Record<string, string> = { nbsp: ' ', amp: '&', lt: '<', gt: '>', quot: '"', apos: "'" };
+      if (e[0] !== '#') return named[e.toLowerCase()];
+      const code = e[1] === 'x' || e[1] === 'X' ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10);
+      return code > 0 && code <= 0x10ffff ? String.fromCodePoint(code) : '';
+    })
     .replace(/[\s　]+/g, ' ')
     .trim();
 }

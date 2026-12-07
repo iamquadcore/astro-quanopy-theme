@@ -32,8 +32,6 @@
   --prose-heading-weight: 700;
   --radius: 10px;
   --theme-fade: .5s; /* ライトとダークの切り替えにかける時間 */
-  --page-fade: .35s; /* ページの切り替えにかける時間 */
-  --page-rise: 24px; /* 新しいページの本文が浮き上がる距離 */
 }
 :root.dark {
   color-scheme: dark;
@@ -79,22 +77,6 @@
   }
   .theme-fade .theme-toggle span { transition: translate var(--theme-fade); }
 }
-
-/* ページの切り替え: ヘッダーとサイドバーは残し、本文だけ入れ替える。名前を付けるクラスは Layout.astro */
-@media (prefers-reduced-motion: no-preference) {
-  @view-transition { navigation: auto; }
-  :is(.page-out, .page-in) .header { view-transition-name: header; }
-  :is(.page-out, .page-in) .sidebar { view-transition-name: sidebar; }
-  .page-out main { view-transition-name: main-out; }
-  .page-in main { view-transition-name: main-in; }
-  ::view-transition-group(*) { animation-duration: var(--page-fade); }
-  ::view-transition-old(*), ::view-transition-new(*) { animation-duration: var(--page-fade); }
-  ::view-transition-group(header), ::view-transition-group(sidebar) { border-radius: var(--radius); }
-  ::view-transition-old(main-out) { animation: page-out calc(var(--page-fade) * .4) ease-in both; }
-  ::view-transition-new(main-in) { animation: page-in var(--page-fade) ease-out both; }
-}
-@keyframes page-out { to { opacity: 0; } }
-@keyframes page-in { from { opacity: 0; transform: translateY(var(--page-rise)); } }
 
 *, *::before, *::after { box-sizing: border-box; }
 body {

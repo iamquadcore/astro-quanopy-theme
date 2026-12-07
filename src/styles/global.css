@@ -367,6 +367,9 @@ body { padding-top: 10px; }
 .prose img { display: block; max-width: 100%; height: auto; margin: 1em auto 1em 0; }
 .prose .img-center { margin-inline: auto; }
 .prose .img-right { margin-inline: auto 0; }
+/* <div class="image-row"> で囲んだ画像は横に並べる。高さが違うときは上辺をそろえ、狭い画面では縮める */
+.prose .image-row > p { display: flex; justify-content: center; align-items: flex-start; gap: 12px; }
+.prose .image-row img { min-width: 0; margin-inline: 0; }
 .prose pre { overflow-x: auto; padding: 16px; border-radius: var(--radius); }
 /* コードブロック: 言語名とコピーボタンの下に線を引き、その下にコード */
 .code-box { margin: 1em 0; border-radius: var(--radius); background: #24292e; color: #d5dce3; overflow: hidden; }

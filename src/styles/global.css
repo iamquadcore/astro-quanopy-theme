@@ -390,7 +390,7 @@ body { padding-top: 10px; }
   .nav-group button { justify-content: space-between; width: 100%; padding: 12px 4px; }
   .nav-sub { padding-left: 20px; }
   .menu-toggle { display: grid; }
-  .header nav { display: none; order: 1; flex-direction: column; flex-basis: 100%; gap: 0; max-height: calc(100vh - 120px); overflow-y: auto; border-top: 2px dotted var(--border); }
+  .header nav { display: none; order: 1; flex-direction: column; flex-wrap: nowrap; justify-content: flex-start; flex-basis: 100%; gap: 0; max-height: calc(100vh - 120px); overflow-y: auto; border-top: 2px dotted var(--border); }
   .header-inner:has(.menu-toggle[aria-expanded="true"]) nav { display: flex; }
   .header nav a { padding: 12px 4px; }
   .page { --sidebar-width: 270px; --page-gap: 30px; }

@@ -3,9 +3,11 @@ import PostCard from './PostCard.astro';
 import type { Post } from '../lib/posts';
 interface Props { title: string; posts: Post[]; number?: number; featured?: number }
 const { title, posts, number = posts.length, featured = 0 } = Astro.props;
+const featuredPosts = posts.slice(0, featured);
 ---
 <section>
   <div class="section-head"><h2>{title}</h2><span>{String(number).padStart(2, '0')}</span></div>
-  {featured > 0 && <div class="grid featured">{posts.slice(0, featured).map((post, i) => <PostCard post={post} priority={i === 0} />)}</div>}
+  {/* 大きいカードが 1 枚だけなら 2 列分に広がる (global.css の .grid.featured > :only-child) */}
+  {featuredPosts.length > 0 && <div class="grid featured">{featuredPosts.map((post, i) => <PostCard post={post} priority={i === 0} wide={featuredPosts.length === 1} />)}</div>}
   <div class="grid">{posts.slice(featured).map((post) => <PostCard post={post} row />)}</div>
 </section>

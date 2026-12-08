@@ -3,10 +3,19 @@ import { Image } from 'astro:assets';
 import { asUrl, excerpt, formatDate, plainText, toArray, type Post } from '../lib/posts';
 // row: 横長カード(画像が左)、brief: 書き出しを省き、タイトルを1行にする
 // priority: 一覧の先頭のカード。画像が LCP になりやすいので、すぐに優先して読み込ませる
-interface Props { post: Post; row?: boolean; brief?: boolean; priority?: boolean }
-const { post, row = false, brief = false, priority = false } = Astro.props;
+// wide: 2 列分の幅に広がるカード (大きいカードが 1 枚だけのとき)
+interface Props { post: Post; row?: boolean; brief?: boolean; priority?: boolean; wide?: boolean }
+const { post, row = false, brief = false, priority = false, wide = false } = Astro.props;
 // 横長カードの画像は 198px (スマホでは 120px) で表示するので、その 2 倍までの幅だけを用意する (global.css の .card-row と合わせる)
 const rowImage = { widths: [240, 400], sizes: '(max-width: 560px) 120px, 198px' };
+// 大きいカードの表示幅。global.css の .page (幅、サイドバー、余白) と .grid (列の数、間隔) から計算しているので、そちらを変えたら合わせる
+// 本文の列: 1386px 以上は 1338px - 294px - 48px = 996px、1201〜1385px は 100vw - 390px、801〜1200px は 100vw - 348px、800px 以下は 100vw - 32px
+// 2 列のときは (本文の列 - 24px) / 2。大きいカードは 560px 以下で、Other Articles (brief) は 1200px 以下で 1 列になる
+const cardSizes = wide
+  ? '(max-width: 800px) calc(100vw - 32px), (max-width: 1200px) calc(100vw - 348px), (max-width: 1385px) calc(100vw - 390px), 996px'
+  : brief
+    ? '(max-width: 800px) calc(100vw - 32px), (max-width: 1200px) calc(100vw - 348px), (max-width: 1385px) calc(50vw - 207px), 486px'
+    : '(max-width: 560px) calc(100vw - 32px), (max-width: 800px) calc(50vw - 28px), (max-width: 1200px) calc(50vw - 186px), (max-width: 1385px) calc(50vw - 207px), 486px';
 const { title, date, categories, permalink, cover } = post.data;
 const category = toArray(categories).join(' / ');
 // タグのない記事は NONE と出す (記事の上の枠と同じ)
@@ -20,7 +29,7 @@ const coverUrl = cover && typeof cover === 'string' ? asUrl(cover) : undefined;
       row ? (
         <Image src={cover} alt="" widths={[...new Set(rowImage.widths.map((w) => Math.min(w, cover.width)))]} sizes={rowImage.sizes} loading="lazy" />
       ) : (
-        <Image src={cover} alt="" width={Math.min(cover.width, 1086)} loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : undefined} />
+        <Image src={cover} alt="" width={Math.min(cover.width, 1086)} sizes={cardSizes} loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : undefined} />
       )
     ) : coverUrl ? (
       <img src={coverUrl} alt="" loading="lazy" />

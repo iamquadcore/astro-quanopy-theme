@@ -5,6 +5,8 @@ import { asUrl, excerpt, formatDate, plainText, toArray, type Post } from '../li
 // priority: 一覧の先頭のカード。画像が LCP になりやすいので、すぐに優先して読み込ませる
 interface Props { post: Post; row?: boolean; brief?: boolean; priority?: boolean }
 const { post, row = false, brief = false, priority = false } = Astro.props;
+// 横長カードの画像は 198px (スマホでは 120px) で表示するので、その 2 倍までの幅だけを用意する (global.css の .card-row と合わせる)
+const rowImage = { widths: [240, 400], sizes: '(max-width: 560px) 120px, 198px' };
 const { title, date, categories, permalink, cover } = post.data;
 const category = toArray(categories).join(' / ');
 // タグのない記事は NONE と出す (記事の上の枠と同じ)
@@ -15,7 +17,11 @@ const coverUrl = cover && typeof cover === 'string' ? asUrl(cover) : undefined;
 <article class:list={['card', { 'card-row': row, 'card-brief': brief }]}>
   <div class="card-cover">
     {cover && typeof cover !== 'string' ? (
-      <Image src={cover} alt="" width={Math.min(cover.width, row ? 440 : 1086)} loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : undefined} />
+      row ? (
+        <Image src={cover} alt="" widths={[...new Set(rowImage.widths.map((w) => Math.min(w, cover.width)))]} sizes={rowImage.sizes} loading="lazy" />
+      ) : (
+        <Image src={cover} alt="" width={Math.min(cover.width, 1086)} loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : undefined} />
+      )
     ) : coverUrl ? (
       <img src={coverUrl} alt="" loading="lazy" />
     ) : (

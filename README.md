@@ -213,6 +213,7 @@ hexo-theme-async-q-fork で加えた変更です。
 - 同じタグの関連記事 (Other Articles)
 - 本文の1回の改行をそのまま改行として表示し、画像まわりの余白を詰める
 - 画像に幅とクラスを指定できる書き方 (`![説明|500|img-center](./image.jpg)`)
+- 外部へのリンク (本文、SNS のアイコン、フッター) は別タブで開く (`rel="noopener noreferrer"` 付き)
 
 Hexo からの移行
 

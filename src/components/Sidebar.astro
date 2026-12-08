@@ -17,9 +17,11 @@ const avatarImg = avatar.format === 'svg'
   <hr />
   <ul class="social">{site.social.map((s) => {
     const icon = s.icon && faIcon(s.icon);
+    // 外部へのリンクは別タブで開く (rss.xml などサイト内へのリンクはそのまま)
+    const ext = /^(https?:)?\/\//i.test(s.href) ? { target: '_blank', rel: 'noopener noreferrer' } : {};
     return <li>{icon
-      ? <a class="social-icon" href={s.href} rel="noopener" aria-label={s.label} title={s.label} set:html={icon} />
-      : <a href={s.href} rel="noopener">{s.label}</a>}</li>;
+      ? <a class="social-icon" href={s.href} {...ext} aria-label={s.label} title={s.label} set:html={icon} />
+      : <a href={s.href} {...ext}>{s.label}</a>}</li>;
   })}</ul>
   <hr />
   <dl>{site.info.map((i) => <div><dt>{i.key}:</dt><dd>{i.value}</dd></div>)}</dl>

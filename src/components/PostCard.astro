@@ -2,8 +2,9 @@
 import { Image } from 'astro:assets';
 import { asUrl, excerpt, formatDate, plainText, toArray, type Post } from '../lib/posts';
 // row: 横長カード(画像が左)、brief: 書き出しを省き、タイトルを1行にする
-interface Props { post: Post; row?: boolean; brief?: boolean }
-const { post, row = false, brief = false } = Astro.props;
+// priority: 一覧の先頭のカード。画像が LCP になりやすいので、すぐに優先して読み込ませる
+interface Props { post: Post; row?: boolean; brief?: boolean; priority?: boolean }
+const { post, row = false, brief = false, priority = false } = Astro.props;
 const { title, date, categories, permalink, cover } = post.data;
 const category = toArray(categories).join(' / ');
 // タグのない記事は NONE と出す (記事の上の枠と同じ)
@@ -14,7 +15,7 @@ const coverUrl = cover && typeof cover === 'string' ? asUrl(cover) : undefined;
 <article class:list={['card', { 'card-row': row, 'card-brief': brief }]}>
   <div class="card-cover">
     {cover && typeof cover !== 'string' ? (
-      <Image src={cover} alt="" width={Math.min(cover.width, row ? 440 : 1086)} loading={row || brief ? 'lazy' : 'eager'} />
+      <Image src={cover} alt="" width={Math.min(cover.width, row ? 440 : 1086)} loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : undefined} />
     ) : coverUrl ? (
       <img src={coverUrl} alt="" loading="lazy" />
     ) : (

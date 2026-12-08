@@ -6,6 +6,6 @@ const { title, posts, number = posts.length, featured = 0 } = Astro.props;
 ---
 <section>
   <div class="section-head"><h2>{title}</h2><span>{String(number).padStart(2, '0')}</span></div>
-  {featured > 0 && <div class="grid featured">{posts.slice(0, featured).map((post) => <PostCard post={post} />)}</div>}
+  {featured > 0 && <div class="grid featured">{posts.slice(0, featured).map((post, i) => <PostCard post={post} priority={i === 0} />)}</div>}
   <div class="grid">{posts.slice(featured).map((post) => <PostCard post={post} row />)}</div>
 </section>

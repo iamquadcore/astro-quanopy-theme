@@ -79,6 +79,8 @@ export default function quanopy(options = {}) {
         }
 
         updateConfig({
+          // CSS を HTML に埋め込み、CSS の読み込み待ちで最初の表示が止まらないようにする。サイト側で 'auto' 以外を選んでいればそちらを優先する
+          ...(config.build.inlineStylesheets === 'auto' ? { build: { inlineStylesheets: 'always' } } : {}),
           // 記事内やカードの画像に srcset を付け、画面に合った大きさを選ばせる。サイト側の設定があればそちらを優先する
           ...(config.image.layout ? {} : { image: { layout: 'constrained', responsiveStyles: config.image.responsiveStyles ?? true } }),
           markdown: { processor: unified({ remarkRehype: { footnoteLabel: '注釈', footnoteBackLabel: '本文に戻る' }, remarkPlugins: site.breaks ? [remarkBreaks, remarkTightBlocks, remarkImgAttrs] : [remarkImgAttrs], rehypePlugins: [rehypeCodeHeader, [rehypeExternalLinks, { site: config.site }],...(site.headingIds === 'hexo' ? [rehypeHexoHeadingIds] : []), ...(site.demoteHeadings ? [rehypeDemoteHeadings] : [])] }) },

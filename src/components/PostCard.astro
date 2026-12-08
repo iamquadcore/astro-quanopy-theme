@@ -1,11 +1,13 @@
 ---
 import { Image } from 'astro:assets';
-import { asUrl, excerpt, formatDate, formatTime, plainText, toArray, type Post } from '../lib/posts';
+import { asUrl, excerpt, formatDate, plainText, toArray, type Post } from '../lib/posts';
 // row: 横長カード(画像が左)、brief: 書き出しを省き、タイトルを1行にする
 interface Props { post: Post; row?: boolean; brief?: boolean }
 const { post, row = false, brief = false } = Astro.props;
 const { title, date, categories, permalink, cover } = post.data;
 const category = toArray(categories).join(' / ');
+// タグのない記事は NONE と出す (記事の上の枠と同じ)
+const tagText = toArray(post.data.tags).join(' ') || 'NONE';
 const text = plainText(post.body);
 const coverUrl = cover && typeof cover === 'string' ? asUrl(cover) : undefined;
 ---
@@ -23,6 +25,6 @@ const coverUrl = cover && typeof cover === 'string' ? asUrl(cover) : undefined;
     <p class="card-category">{category}</p>
     <h3><a href={'/' + permalink + '/'}>{title}</a></h3>
     {!brief && <p class="card-excerpt">{excerpt(post.body)}</p>}
-    <p class="card-meta">{formatDate(date)}{!row && <Fragment> • {formatTime(date)} • {text.replace(/\s/g, '').length}</Fragment>}</p>
+    <p class="card-meta">{formatDate(date)}{!row && <Fragment> • {tagText} • {text.replace(/\s/g, '').length}</Fragment>}</p>
   </div>
 </article>

@@ -287,10 +287,11 @@ body { padding-top: 10px; }
 .pagination a:hover { color: var(--accent); }
 .pagination a[aria-current] { background: var(--primary); color: #1f3d1f; }
 
-/* 記事の日付・時刻・著者 */
+/* 記事の日付・タグ・読む時間・著者 */
 .post-meta { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 24px; margin: 0 0 24px; padding: 0; list-style: none; text-align: center; }
 .post-meta li { padding: 34px 12px; border-radius: var(--radius); background: var(--panel); color: var(--panel-text); backdrop-filter: blur(6px); box-shadow: 0 2px 6px #0003; font-size: 13px; font-weight: 700; letter-spacing: .12em; overflow-wrap: anywhere; }
-.post-meta svg { display: block; width: 26px; height: 26px; margin: 0 auto 14px; }
+.post-meta svg { display: block; width: 26px !important; height: 26px; margin: 0 auto 14px; } /* Font Awesome のアイコンは style で幅を持つので !important で揃える */
+.post-meta a:hover { color: var(--accent); }
 .post-updated { display: block; margin-top: 4px; font-size: 11px; opacity: .8; }
 
 /* 記事のカテゴリとタグ */
@@ -397,7 +398,7 @@ body { padding-top: 10px; }
   .prose h3 { font-size: min(var(--prose-h3), 20px); }
   .post-meta { gap: 10px; margin-bottom: 16px; }
   .post-meta li { padding: 16px 6px; font-size: 12px; letter-spacing: .04em; }
-  .post-meta svg { width: 20px; height: 20px; margin-bottom: 6px; }
+  .post-meta svg { width: 20px !important; height: 20px; margin-bottom: 6px; }
   .post-meta { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .post-nav { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .post-nav-newer { grid-column: auto; }

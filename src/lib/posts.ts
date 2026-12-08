@@ -112,4 +112,3 @@ const pad = (n: number) => String(n).padStart(2, '0');
 // front-matter の日付は UTC として読まれるため、UTC で出せば書いた日付のまま表示される
 export const formatDate = (d: Date) =>
   [d.getUTCFullYear() % 100, d.getUTCMonth() + 1, d.getUTCDate()].map(pad).join('/');
-export const formatTime = (d: Date) => [d.getUTCHours(), d.getUTCMinutes()].map(pad).join(':');

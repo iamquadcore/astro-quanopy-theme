@@ -53,7 +53,7 @@ const schema = home ? [
 ] : [];
 ---
 <Layout title={title} heading={title} description={description} image={image} type="article" noindex={post.data.hidden} article={{ published: date, modified: updated, tags }} schema={schema}>
-  <PostMeta date={date} updated={updated} minutes={readingMinutes(post.body)} />
+  <PostMeta date={date} updated={updated} minutes={readingMinutes(post.body)} tags={tags} />
   <article class="prose"><Content /></article>
   <PostTerms post={post} />
   <CopyCode />

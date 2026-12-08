@@ -16,7 +16,7 @@ const tags = toArray(Astro.props.post.data.tags);
     )}
     {tags.length > 0 && (
       <ul class="tags" aria-label="タグ">
-        {tags.map((t) => <li><a href={`/tags/${toSlug(t)}/`}>#{t}</a></li>)}
+        {tags.map((t) => <li><a href={`/tags/${toSlug(t)}/`}>{t}</a></li>)}
       </ul>
     )}
   </div>

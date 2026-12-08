@@ -12,8 +12,10 @@ const optimize = async (img: ImageMetadata) => {
 const [first, ...others] = await Promise.all(site.hero.map(optimize));
 ---
 <div class="hero-bg" aria-hidden="true" data-interval={site.heroInterval}>
-  <img class="active" src={first.src} srcset={first.srcset} sizes="100vw" alt="" fetchpriority="high" decoding="async" />
-  {others.map((h) => <img data-src={h.src} data-srcset={h.srcset} sizes="100vw" alt="" decoding="async" />)}
+  {/* decoding="async" にすると、Chromium はキャッシュ済みの画像でもデコードを待たずにページ移動直後のコマを描くため、
+      背景が一瞬消えてチラつく。引き継いで表示する画像は 2 枚目以降のこともあるので、すべて sync にする */}
+  <img class="active" src={first.src} srcset={first.srcset} sizes="100vw" alt="" fetchpriority="high" decoding="sync" />
+  {others.map((h) => <img data-src={h.src} data-srcset={h.srcset} sizes="100vw" alt="" decoding="sync" />)}
 </div>
 {others.length > 0 && (
   <script is:inline>

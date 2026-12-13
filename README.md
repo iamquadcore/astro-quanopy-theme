@@ -16,7 +16,7 @@ npm install "github:iamquadcore/astro-quanopy-theme#semver:*"
 npm update astro-quanopy-theme
 ```
 
-特定のバージョンに固定したいときは、`#semver:*` の代わりに `#v0.1.6` のようにタグを指定します。`#semver:^0.1.0` と書くと、0.1.x の中でいちばん新しいものになります。
+特定のバージョンに固定したいときは、`#semver:*` の代わりに `#v0.1.7` のようにタグを指定します。`#semver:^0.1.0` と書くと、0.1.x の中でいちばん新しいものになります。
 
 npm が `EALLOWGIT` で止まる場合は、サイト側の `.npmrc` に `allow-git=root` を書いてください。
 

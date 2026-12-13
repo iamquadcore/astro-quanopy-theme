@@ -12,7 +12,7 @@
   --border: #1f3d1f55;
   --shade: #1f3d1f1a; /* 引用、表の見出し、インラインコードの下地 */
   --mark: #f3e27a; /* マーカー */
-  --line: #1f3d1f; /* 見出しの下線とタグの縁 */
+  --line: #1f3d1f; /* タグの縁 */
   /* レイアウト */
   --page-width: 1338px;
   --sidebar-width: 294px;
@@ -330,15 +330,20 @@ body { padding-top: 10px; }
 
 .prose { padding: 40px; font-size: var(--prose-size); border-radius: var(--radius); background: var(--panel); color: var(--panel-text); backdrop-filter: blur(6px); overflow-wrap: anywhere; }
 .prose :is(h1, h2, h3, h4, h5, h6) { font-weight: var(--prose-heading-weight); }
-.prose h1 { font-size: var(--prose-h1); line-height: 1.4; }
-.prose h2 { font-size: var(--prose-h2); line-height: 1.4; }
-.prose h3 { font-size: var(--prose-h3); line-height: 1.4; }
-.prose :is(h4, h5, h6) { margin-block: 1.6em 1em; font-size: var(--prose-size); line-height: 1.4; }
-.prose h4 { font-size: calc(var(--prose-size) * 1.125); }
-.prose h6 { font-size: calc(var(--prose-size) * .9); opacity: .85; }
-.prose :is(h1, h2) { padding-bottom: .3em; border-bottom: 1px solid var(--line); }
+/* 見出しの見た目は Markdown で書いたレベルで決める (# が大見出し、## が中見出し、### が小見出し)。
+   本文に # があるとタグは1段下がる (demoteHeadings) ので、そのときは元のレベル (data-level) を見る */
+.prose :is(h1:not([data-level]), [data-level="1"]) { font-size: var(--prose-h1); line-height: 1.4; }
+.prose :is(h2:not([data-level]), [data-level="2"]) { font-size: var(--prose-h2); line-height: 1.4; }
+.prose :is(h3:not([data-level]), [data-level="3"]) { font-size: var(--prose-h3); line-height: 1.4; }
+.prose :is(h4:not([data-level]), h5:not([data-level]), h6:not([data-level]), [data-level="4"], [data-level="5"], [data-level="6"]) { margin-block: 1.6em 1em; font-size: var(--prose-size); line-height: 1.4; }
+.prose :is(h4:not([data-level]), [data-level="4"]) { font-size: calc(var(--prose-size) * 1.125); }
+.prose :is(h6:not([data-level]), [data-level="6"]) { font-size: calc(var(--prose-size) * .9); opacity: .85; }
+/* 大見出しと中見出し: 薄い全幅の線に、左端の短いバーを重ねる。マウスを乗せるとバーが伸びる */
+.prose :is(h1:not([data-level]), h2:not([data-level]), [data-level="1"], [data-level="2"]) { position: relative; padding-bottom: .35em; border-bottom: 1px solid var(--border); }
+.prose :is(h1:not([data-level]), h2:not([data-level]), [data-level="1"], [data-level="2"])::after { content: ""; position: absolute; left: 0; bottom: -3px; width: 1.2em; height: 5px; border-radius: 5px; background: var(--accent); transition: width .4s ease; }
+.prose :is(h1:not([data-level]), h2:not([data-level]), [data-level="1"], [data-level="2"]):hover::after { width: 2.4em; }
 /* 小見出しの下線は文字のある幅だけ */
-.prose h3 { width: fit-content; padding-bottom: .2em; border-bottom: 1px solid var(--line); }
+.prose :is(h3:not([data-level]), [data-level="3"]) { width: fit-content; padding-bottom: .2em; border-bottom: 2px solid var(--accent); }
 .prose > :first-child { margin-top: 0; }
 .prose code { font-size: .85em; }
 .prose :not(pre) > code { padding: .15em .4em; border-radius: 5px; background: var(--shade); box-decoration-break: clone; -webkit-box-decoration-break: clone; }
@@ -359,7 +364,8 @@ body { padding-top: 10px; }
 .prose .task-list-item input:checked::after { content: ""; position: absolute; left: .26em; top: .02em; width: .25em; height: .55em; border: solid var(--bg); border-width: 0 2px 2px 0; rotate: 45deg; }
 /* 注釈 */
 .prose .footnotes { margin-top: 3em; padding-top: 1em; border-top: 2px dotted var(--border); font-size: .9em; }
-.prose .footnotes h2 { margin: 0 0 .6em; padding: 0; border: 0; font-size: var(--prose-size); }
+.prose .footnotes > :is(h2, h3) { margin: 0 0 .6em; padding: 0; border: 0; font-size: var(--prose-size); }
+.prose .footnotes > :is(h2, h3)::after { content: none; }
 .prose .footnotes li p { margin: .4em 0; }
 .prose sup { line-height: 0; }
 /* 目次や注釈で移動したとき、固定のヘッダーに隠れないようにする */
@@ -411,9 +417,9 @@ body { padding-top: 10px; }
   .sidebar { display: none; }
   .hero-text { min-height: 260px; padding: 0 0 50px; }
   .prose { padding: 20px; }
-  .prose h1 { font-size: min(var(--prose-h1), 28px); }
-  .prose h2 { font-size: min(var(--prose-h2), 24px); }
-  .prose h3 { font-size: min(var(--prose-h3), 20px); }
+  .prose :is(h1:not([data-level]), [data-level="1"]) { font-size: min(var(--prose-h1), 28px); }
+  .prose :is(h2:not([data-level]), [data-level="2"]) { font-size: min(var(--prose-h2), 24px); }
+  .prose :is(h3:not([data-level]), [data-level="3"]) { font-size: min(var(--prose-h3), 20px); }
   .post-meta { gap: 10px; margin-bottom: 16px; }
   .post-meta li { padding: 16px 6px; font-size: 12px; letter-spacing: .04em; }
   .post-meta svg { width: 20px !important; height: 20px; margin-bottom: 6px; }

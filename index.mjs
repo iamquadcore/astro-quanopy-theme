@@ -10,6 +10,7 @@ import rehypeCodeHeader from './src/plugins/rehype-code-header.mjs';
 import rehypeDemoteHeadings from './src/plugins/rehype-demote-headings.mjs';
 import rehypeExternalLinks from './src/plugins/rehype-external-links.mjs';
 import rehypeHexoHeadingIds from './src/plugins/rehype-hexo-heading-ids.mjs';
+import rehypePremiseBox from './src/plugins/rehype-premise-box.mjs';
 import rehypeTocList from './src/plugins/rehype-toc-list.mjs';
 import remarkImgAttrs from './src/plugins/remark-img-attrs.mjs';
 import remarkTightBlocks from './src/plugins/remark-tight-blocks.mjs';
@@ -84,7 +85,7 @@ export default function quanopy(options = {}) {
           ...(config.build.inlineStylesheets === 'auto' ? { build: { inlineStylesheets: 'always' } } : {}),
           // 記事内やカードの画像に srcset を付け、画面に合った大きさを選ばせる。サイト側の設定があればそちらを優先する
           ...(config.image.layout ? {} : { image: { layout: 'constrained', responsiveStyles: config.image.responsiveStyles ?? true } }),
-          markdown: { processor: unified({ remarkRehype: { footnoteLabel: '注釈', footnoteBackLabel: '本文に戻る' }, remarkPlugins: site.breaks ? [remarkBreaks, remarkTightBlocks, remarkImgAttrs] : [remarkImgAttrs], rehypePlugins: [rehypeCodeHeader, rehypeTocList, [rehypeExternalLinks, { site: config.site }],...(site.headingIds === 'hexo' ? [rehypeHexoHeadingIds] : []), ...(site.demoteHeadings ? [rehypeDemoteHeadings] : [])] }) },
+          markdown: { processor: unified({ remarkRehype: { footnoteLabel: '注釈', footnoteBackLabel: '本文に戻る' }, remarkPlugins: site.breaks ? [remarkBreaks, remarkTightBlocks, remarkImgAttrs] : [remarkImgAttrs], rehypePlugins: [rehypeCodeHeader, rehypeTocList, rehypePremiseBox, [rehypeExternalLinks, { site: config.site }],...(site.headingIds === 'hexo' ? [rehypeHexoHeadingIds] : []), ...(site.demoteHeadings ? [rehypeDemoteHeadings] : [])] }) },
           vite: {
             plugins: [
               {

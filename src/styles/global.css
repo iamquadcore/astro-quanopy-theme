@@ -344,10 +344,14 @@ body { padding-top: 10px; }
 .prose :is(h1:not([data-level]), h2:not([data-level]), [data-level="1"], [data-level="2"]):hover::after { width: 2.4em; }
 /* 小見出しの下線は文字のある幅だけ */
 .prose :is(h3:not([data-level]), [data-level="3"]) { width: fit-content; padding-bottom: .2em; border-bottom: 2px solid var(--accent); }
-/* 目次: 本文に手書きしたリストを rehype-toc-list が nav.toc にする */
-.prose .toc { width: fit-content; min-width: min(360px, 100%); margin: 1.4em 0; padding: 18px 28px; border: 1px solid var(--border); border-radius: var(--radius); line-height: 1.7; }
-.prose .toc-title { display: flex; align-items: center; gap: 10px; margin: 0 0 .4em; font-weight: var(--prose-heading-weight); letter-spacing: .08em; }
-.prose .toc-title::before { content: ""; width: 5px; height: 1.1em; border-radius: 5px; background: var(--accent); }
+/* 目次と「前提」の枠: rehype-toc-list が nav.toc に、rehype-premise-box が div.premise にする */
+.prose :is(.toc, .premise) { width: fit-content; min-width: min(360px, 100%); margin: 1.4em 0; padding: 18px 28px; border: 1px solid var(--border); border-radius: var(--radius); line-height: 1.7; }
+.prose .toc-title, .prose .premise > :first-child { display: flex; align-items: center; gap: 10px; margin: 0 0 .4em; font-weight: var(--prose-heading-weight); letter-spacing: .08em; }
+.prose .toc-title::before, .prose .premise > :first-child::before { content: ""; width: 5px; height: 1.1em; border-radius: 5px; background: var(--accent); }
+/* 「前提」は見出しを枠のタイトルにする (大きさと下線は使わない) */
+.prose .premise > :first-child { padding: 0; border: 0; font-size: var(--prose-size); line-height: 1.7; }
+.prose .premise > :first-child::after { content: none; }
+.prose .premise > :not(:first-child) { margin-block: .4em 0; }
 .prose .toc ul { margin: 0; padding: 0; list-style: none; }
 .prose .toc ul ul { margin-left: .3em; padding-left: 1.2em; border-left: 2px solid var(--border); }
 .prose .toc p { margin-block: 0; }

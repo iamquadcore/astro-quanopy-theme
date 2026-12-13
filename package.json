@@ -15,6 +15,9 @@
   "engines": {
     "node": ">=22.23.4"
   },
+  "bin": {
+    "quanopy": "./bin/quanopy.mjs"
+  },
   "exports": {
     ".": {
       "types": "./index.d.ts",
@@ -31,13 +34,16 @@
     "index.d.ts",
     "content.mjs",
     "content.d.ts",
+    "bin",
+    "scaffolds",
     "src"
   ],
   "scripts": {
     "dev": "astro dev --root playground",
     "build": "astro build --root playground",
     "preview": "astro preview --root playground",
-    "check": "astro check --root playground"
+    "check": "astro check --root playground",
+    "new": "node bin/quanopy.mjs new --root playground"
   },
   "peerDependencies": {
     "astro": "^7.4.4"

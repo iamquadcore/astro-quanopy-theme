@@ -5,10 +5,18 @@
 ## インストール
 
 ```
-npm install github:iamquadcore/astro-quanopy-theme#v0.1.6
+npm install "github:iamquadcore/astro-quanopy-theme#semver:*"
 ```
 
-`#v0.1.6` の部分でバージョンを固定します。使えるバージョンは [タグの一覧](https://github.com/iamquadcore/astro-quanopy-theme/tags) にあります。更新するときは新しいタグを指定して同じコマンドを実行してください。
+`#semver:*` は、公開されている中でいちばん新しいバージョン ([タグ](https://github.com/iamquadcore/astro-quanopy-theme/tags)) を入れる指定で、npm の `@latest` にあたります。テーマは npm ではなく GitHub から入れるので、`@latest` とは書けません。PowerShell などで `*` が展開されないように、`"` で囲んでください。
+
+入れたバージョンは `package-lock.json` に記録されるので、`npm install` を実行し直しても勝手には上がりません。新しいバージョンに上げるときは次を実行します。
+
+```
+npm update astro-quanopy-theme
+```
+
+特定のバージョンに固定したいときは、`#semver:*` の代わりに `#v0.1.6` のようにタグを指定します。`#semver:^0.1.0` と書くと、0.1.x の中でいちばん新しいものになります。
 
 npm が `EALLOWGIT` で止まる場合は、サイト側の `.npmrc` に `allow-git=root` を書いてください。
 
@@ -123,19 +131,129 @@ title: About
 
 ## 記事
 
-`src/content/posts/` に Markdown を置きます。`permalink` がそのまま URL になります。
+記事は `src/content/posts/` に置く Markdown です。`permalink` がそのまま URL になります。
 
-```yaml
-title: タイトル
-date: 2026-01-01
-updated: 2026-02-01 # 省略可。更新日として構造化データと OGP に使います
-permalink: 2026/01/01/my-post
-categories: Tech
-tags: [Astro]
-hidden: false # true にすると一覧、検索、サイトマップに出ず、noindex になります
+### 準備
+
+記事の雛形を作るコマンドを使えるように、サイト側の `package.json` に次の1行を足します。最初に1回だけ行います。
+
+```json
+"scripts": {
+  "new": "quanopy new"
+}
 ```
 
-画像は記事からの相対パスで書くと webp に変換されます。幅とクラスも指定できます。
+### 記事を書く手順
+
+1. **雛形を作る**
+
+   ```
+   npm run new my-post
+   ```
+
+   次の2つができます。`date` と `permalink` には今日の日付が入ります。
+
+   ```
+   src/content/posts/my-post.md   ← 記事
+   src/content/posts/my-post/     ← 画像を置くフォルダ
+   ```
+
+2. **front matter を埋める**
+
+   `my-post.md` の先頭に、項目が並んだ状態で作られます。`title` などを書き換えます。使わない項目は空のままで構いません。
+
+   ```yaml
+   ---
+   title: "my-post"
+   date: 2026-01-01
+   updated:
+   permalink: 2026/01/01/my-post
+   categories:
+   tags:
+   description:
+   cover:
+   hidden: false
+   ---
+   ```
+
+3. **本文と画像を書く**
+
+   画像は `my-post/` フォルダに入れ、記事からの相対パスで書きます。
+
+   ```md
+   ![説明](./my-post/image.jpg)
+   ```
+
+4. **確認する**
+
+   `npm run dev` で開発サーバーを開き、`http://localhost:4321/2026/01/01/my-post/` (permalink の URL) を見ます。保存すると表示が更新されます。
+
+5. **公開する**
+
+   `npm run build` でサイトを作ります。いつも通りコミットしてデプロイしてください。
+
+### 雛形コマンドの使い方
+
+| コマンド | 作られるもの |
+| --- | --- |
+| `npm run new my-post` | `src/content/posts/my-post.md` と `my-post/` |
+| `npm run new tech/my-post` | `src/content/posts/tech/my-post.md` と `tech/my-post/`。permalink は `2026/01/01/tech/my-post` |
+| `npm run new my-post -- --draft` | `temporary/my-post.md` と `temporary/my-post/` (下書き。下の「下書きや作業中のファイル」を参照) |
+
+- `--draft` の前の `--` は、npm にではなくコマンドにオプションを渡すために必要です。
+- 同じ名前のファイルかフォルダがすでにあるときは、何も作らずに止まります。
+- 名前に空白と `\ : * ? " < > | # %` は使えません。
+- 名前を付けずに `npm run new` だけを実行すると、使い方が表示されます。
+
+### 雛形を自分用に変える (scaffolds)
+
+サイトのルートに `scaffolds/post.md` を置くと、`npm run new` はテーマの雛形の代わりにそれを使います。いつも使うカテゴリを最初から入れておく、使わない項目を消す、本文の決まった構成を入れておく、といったことができます。テーマを更新しても、このファイルはそのまま残ります。
+
+テーマの標準の雛形 ([scaffolds/post.md](./scaffolds/post.md)) をコピーして書き換えると始めやすいです。`{{ }}` で囲んだ部分は、記事を作るときに置き換わります。
+
+| 書き方 | 置き換わるもの |
+| --- | --- |
+| `{{ title }}` | 名前 (`npm run new tech/my-post` なら `my-post`) |
+| `{{ name }}` | 名前。画像のフォルダの指定 (`./{{ name }}/cover.jpg`) などに使います |
+| `{{ date }}` | 今日の日付 (`2026-01-01`) |
+| `{{ permalink }}` | `2026/01/01/tech/my-post` |
+
+```markdown
+---
+title: "{{ title }}"
+date: {{ date }}
+permalink: {{ permalink }}
+categories: 日記
+tags:
+description:
+---
+導入文
+
+## まとめ
+```
+
+雛形で変わるのは、これから作る記事の最初の中身だけです。テーマが使う項目は下の表のとおりで、表にない項目を足してもエラーにはなりませんが、ページには出ません。`cover: ./{{ name }}/cover.jpg` のように画像を最初から書いておく場合は、その画像を置くまでビルドがエラーになるので注意してください。
+
+### front matter の項目
+
+| 項目 | 必須 | 内容 |
+| --- | --- | --- |
+| `title` | ○ | 記事のタイトル |
+| `date` | ○ | 投稿日 (`2026-01-01`)。時刻は要りません |
+| `permalink` | ○ | 記事の URL (`2026/01/01/my-post` → `/2026/01/01/my-post/`) |
+| `updated` | | 更新日。書くと投稿日と並べて表示し、構造化データと OGP にも使います。空なら表示しません |
+| `categories` | | カテゴリ。`Tech` か `[Tech, Notes]` |
+| `tags` | | タグ。`Astro` か `[Astro, CSS]` |
+| `description` | | 説明文。OGP と検索結果に使います。空なら本文の書き出しを使います |
+| `cover` | | カードの画像。OGP 画像にも使います |
+| `og_image` | | OGP 画像を `cover` と別にしたいときだけ書きます |
+| `hidden` | | `true` にすると一覧、検索、サイトマップ、フィードに出ず、noindex になります (URL では開けます)。既定は `false` |
+
+値を空のままにした項目 (`updated:` など) は、書いていないのと同じになります。`cover` と `og_image` は、`./` や `../` で始めると記事からの相対パス、それ以外は `public/` からのパスか URL です。Hexo の `aliases`、`thumbnail`、`banner` は書いてあってもエラーにはなりませんが、使いません。
+
+### 画像
+
+記事からの相対パスで書いた画像は、ビルド時に WebP に変換されます。幅とクラスも指定できます。
 
 ```md
 ![説明|500|img-center](./my-post/image.jpg)
@@ -143,13 +261,13 @@ hidden: false # true にすると一覧、検索、サイトマップに出ず�
 
 ### 下書きや作業中のファイル
 
-公開しない記事や作業中のファイルは、サイトのルートに `temporary/` フォルダを作って置いておけます。Astro は `src/` と `public/` の外にあるファイルをビルドしないので、ここに置いたものはサイトに出ません。Git にも載せないように、サイト側の `.gitignore` に次の1行を足してください。
+公開しない記事や作業中のファイルは、サイトのルートに `temporary/` フォルダを作って置いておけます。`npm run new my-post -- --draft` で作った記事もここに入ります。Astro は `src/` と `public/` の外にあるファイルをビルドしないので、ここに置いたものはサイトに出ません。Git にも載せないように、サイト側の `.gitignore` に次の1行を足してください。
 
 ```
 temporary/
 ```
 
-記事を公開するときは、Markdown と画像のフォルダをまとめて `src/content/posts/` に移します。画像を記事からの相対パス (`./my-post/image.jpg`) で書いておけば、移したあともそのまま表示されます。
+記事を公開するときは、Markdown と画像のフォルダをまとめて `src/content/posts/` に移します。画像を記事からの相対パス (`./my-post/image.jpg`) で書いておけば、移したあともそのまま表示されます。下書きを作った日と公開する日が違うときは、`date` と `permalink` の日付も直してください。
 
 ## テーマの開発
 
@@ -158,7 +276,7 @@ npm install
 npm run dev
 ```
 
-`playground/` のサンプルサイトが開きます。`npm run check` で型を検査できます。配色、レイアウト幅、背景の高さとグラデーション開始位置は `src/styles/global.css` 冒頭の変数で変えられます。
+`playground/` のサンプルサイトが開きます。`npm run new my-post` は `playground/src/content/posts/` に記事を作ります。`npm run check` で型を検査できます。配色、レイアウト幅、背景の高さとグラデーション開始位置は `src/styles/global.css` 冒頭の変数で変えられます。
 
 ## ライセンス
 
@@ -213,6 +331,8 @@ hexo-theme-async-q-fork で加えた変更です。
 - 更新日 (`updated`) を投稿日と並べて表示する
 - 同じタグの関連記事 (Other Articles)
 - 本文の1回の改行をそのまま改行として表示し、画像まわりの余白を詰める
+- 記事の雛形と画像のフォルダを作るコマンド (`npm run new`)。フォルダ分け、下書き (`--draft`)、自分用の雛形 (`scaffolds/post.md`) にも対応
+- front matter の値を空にした項目は、書いていないのと同じに扱う (`updated:` が空なら更新日を出さない)
 - 画像に幅とクラスを指定できる書き方 (`![説明|500|img-center](./image.jpg)`)
 - 外部へのリンク (本文、SNS のアイコン、フッター) は別タブで開く (`rel="noopener noreferrer"` 付き)
 

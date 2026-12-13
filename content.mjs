@@ -1,7 +1,9 @@
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
-const strings = z.union([z.string(), z.array(z.string())]).optional();
+// 空欄 (`updated:` のように値なし) は書いていないのと同じに扱う
+const blank = (type) => z.preprocess((v) => v ?? undefined, type.optional());
+const strings = blank(z.union([z.string(), z.array(z.string())]));
 
 /** @param {import('astro:content').SchemaContext} context */
 export const postSchema = ({ image }) => {
@@ -10,15 +12,15 @@ export const postSchema = ({ image }) => {
   return z.object({
     title: z.string(),
     date: z.coerce.date(),
-    updated: z.coerce.date().optional(),
+    updated: blank(z.coerce.date()),
     permalink: z.string(),
     tags: strings,
     categories: strings,
-    hidden: z.boolean().optional(),
+    hidden: blank(z.boolean()),
     description: z.string().nullish(),
     cover: picture,
     og_image: picture,
-    thumbnail: z.string().optional(),
+    thumbnail: blank(z.string()),
     aliases: strings,
     banner: z.object({ type: z.string().optional(), bgurl: z.string().optional() }).nullish(),
   });

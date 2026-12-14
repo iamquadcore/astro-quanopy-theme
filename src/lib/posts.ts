@@ -66,9 +66,19 @@ export const asUrl = (v: string) => (/^(https?:)?\//.test(v) ? v : '/' + v);
 export const asOgImage = (v: string | ImageMetadata): OgImage =>
   typeof v === 'string' ? { src: asUrl(v), width: 1200, height: 630 } : v;
 
+// cover を書いていない記事は、記事と同じ名前のフォルダの cover.* を使う。複数あれば coverExts の順
+// (SVG は OGP 画像にできないので最後にする)
+const coverExts = ['webp', 'jpg', 'jpeg', 'png', 'gif', 'svg'];
+const defaultCovers = import.meta.glob<ImageMetadata>('/src/**/cover.{webp,jpg,jpeg,png,gif,svg}', { eager: true, import: 'default' });
+
+export function coverOf({ data: { cover }, filePath }: Post) {
+  const base = '/' + filePath?.replace(/\.md$/, '') + '/cover.';
+  return cover || coverExts.map((ext) => defaultCovers[base + ext]).find(Boolean);
+}
+
 // OGP 画像の URL。og_image、cover の順に使う
-export async function ogImage({ data: { og_image, cover } }: Post): Promise<OgImage | undefined> {
-  const img = og_image || cover;
+export async function ogImage(post: Post): Promise<OgImage | undefined> {
+  const img = post.data.og_image || coverOf(post);
   if (!img) return undefined;
   if (typeof img === 'string') return asOgImage(img);
   if (img.format === 'svg') return undefined;

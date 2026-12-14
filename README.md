@@ -87,7 +87,7 @@ hero: ['./src/assets/hero-1.jpg', './src/assets/hero-2.jpg'],
 
 ### OGP とサイトマップ
 
-OGP 画像は記事の `og_image`、`cover`、設定の `ogImage` の順に使います。大きさは 1200×630 を勧めます。説明文は記事の `description`、なければ書き出しです。固定ページでも `og_image` (`public/` からのパスか URL) と `description` を使えます。
+OGP 画像は記事の `og_image`、`cover` (省略時は[記事と同じ名前のフォルダの画像](#cover-を省略したとき))、設定の `ogImage` の順に使います。大きさは 1200×630 を勧めます。説明文は記事の `description`、なければ書き出しです。固定ページでも `og_image` (`public/` からのパスか URL) と `description` を使えます。
 
 `img/covers/a.jpg` と `/img/covers/a.jpg` はどちらも `public/img/covers/a.jpg` を指します。`./` や `../` で始めると記事からの相対パスになります。
 
@@ -186,6 +186,8 @@ title: About
    ![説明](./my-post/image.jpg)
    ```
 
+   `cover.jpg` という名前で入れた画像は、front matter に何も書かなくても記事カードと OGP の画像になります ([cover を省略したとき](#cover-を省略したとき))。
+
 4. **確認する**
 
    `npm run dev` で開発サーバーを開き、`http://localhost:4321/2026/01/01/my-post/` (permalink の URL) を見ます。保存すると表示が更新されます。
@@ -234,7 +236,7 @@ description:
 ## まとめ
 ```
 
-雛形で変わるのは、これから作る記事の最初の中身だけです。テーマが使う項目は下の表のとおりで、表にない項目を足してもエラーにはなりませんが、ページには出ません。`cover: ./{{ name }}/cover.jpg` のように画像を最初から書いておく場合は、その画像を置くまでビルドがエラーになるので注意してください。
+雛形で変わるのは、これから作る記事の最初の中身だけです。テーマが使う項目は下の表のとおりで、表にない項目を足してもエラーにはなりませんが、ページには出ません。`cover` は空のままでも、画像のフォルダに `cover.jpg` などを置けば使われます。`cover: ./{{ name }}/cover.jpg` のように書いておくと、その画像を置くまでビルドがエラーになります。
 
 ### front matter の項目
 
@@ -247,11 +249,20 @@ description:
 | `categories` | | カテゴリ。`Tech` か `[Tech, Notes]` |
 | `tags` | | タグ。`Astro` か `[Astro, CSS]` |
 | `description` | | 説明文。OGP と検索結果に使います。空なら本文の書き出しを使います |
-| `cover` | | カードの画像。OGP 画像にも使います |
+| `cover` | | カードの画像。OGP 画像にも使います。空なら[記事と同じ名前のフォルダの画像](#cover-を省略したとき)を使います |
 | `og_image` | | OGP 画像を `cover` と別にしたいときだけ書きます |
 | `hidden` | | `true` にすると一覧、検索、サイトマップ、フィードに出ず、noindex になります (URL では開けます)。既定は `false` |
 
 値を空のままにした項目 (`updated:` など) は、書いていないのと同じになります。`cover` と `og_image` は、`./` や `../` で始めると記事からの相対パス、それ以外は `public/` からのパスか URL です。Hexo の `aliases`、`thumbnail`、`banner` は書いてあってもエラーにはなりませんが、使いません。
+
+#### cover を省略したとき
+
+`cover` を書いていない記事は、記事と同じ名前のフォルダにある `cover.*` を使います (`tech/my-post.md` なら `tech/my-post/cover.jpg` など)。
+
+- 対象の拡張子は `webp`、`jpg`、`jpeg`、`png`、`gif`、`svg` です。複数あるときは、この順で先のものを使います。
+- ファイル名と拡張子は小文字にします。
+- `svg` はカードには出ますが、OGP 画像には使えないため、設定の `ogImage` になります。
+- 対象は `src/` の下にある記事です。
 
 ### 目次
 
@@ -348,6 +359,7 @@ hexo-theme-async-q-fork で加えた変更です。
 - 同じタグの関連記事 (Other Articles)
 - 本文の1回の改行をそのまま改行として表示し、画像まわりの余白を詰める
 - 記事の雛形と画像のフォルダを作るコマンド (`npm run new`)。フォルダ分け、下書き (`--draft`)、自分用の雛形 (`scaffolds/post.md`) にも対応
+- `cover` を書かなくても、記事と同じ名前のフォルダの `cover.jpg` などをカードと OGP の画像に使う
 - front matter の値を空にした項目は、書いていないのと同じに扱う (`updated:` が空なら更新日を出さない)
 - 画像に幅とクラスを指定できる書き方 (`![説明|500|img-center](./image.jpg)`)
 - 外部へのリンク (本文、SNS のアイコン、フッター) は別タブで開く (`rel="noopener noreferrer"` 付き)

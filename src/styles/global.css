@@ -355,20 +355,28 @@ body { padding-top: 10px; }
 .prose .toc { width: fit-content; min-width: min(360px, 100%); margin: 1.4em 0; padding: 18px 28px; border: 1px solid var(--border); border-radius: var(--radius); line-height: 1.7; }
 .prose .toc-title { display: flex; align-items: center; gap: 10px; margin: 0 0 .4em; font-weight: var(--prose-heading-weight); letter-spacing: .08em; }
 .prose .toc-title::before { content: ""; width: 5px; height: 1.1em; border-radius: 5px; background: var(--accent); }
-.prose .toc ul { margin: 0; padding: 0; list-style: none; }
-.prose .toc ul ul { margin-left: .3em; padding-left: 1.2em; border-left: 2px solid var(--border); }
+.prose .toc ul { margin: 0; padding: 0 0 0 1.2em; list-style: disc; }
+/* 入れ子の縦線は、親の項目の点の真下に置く */
+.prose .toc ul ul { margin-left: -1em; padding-left: 2.2em; border-left: 2px solid var(--border); list-style: circle; }
 .prose .toc p { margin-block: 0; }
 .prose .toc .toc-title { margin-bottom: .4em; }
 .prose .toc a { display: block; padding: .2em 0; color: inherit; text-decoration: none; }
 .prose .toc a:hover { color: var(--accent); }
 .prose > :first-child { margin-top: 0; }
 .prose code { font-size: .85em; }
+/* 強調 (** と <strong>) は少し大きくする。見出しと表の見出しの中はそのまま */
+.prose strong { font-size: 1.1em; }
+.prose :is(h1, h2, h3, h4, h5, h6, th) strong { font-size: inherit; }
 .prose :not(pre) > code { padding: .15em .4em; border-radius: 5px; background: var(--shade); box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 .prose kbd { padding: .1em .45em; border: 1px solid var(--border); border-bottom-width: 3px; border-radius: 5px; background: var(--shade); font-size: .85em; }
 .prose mark { padding: 0 .2em; border-radius: 3px; background: var(--mark); color: #1f2c14; }
 .prose blockquote { margin: 1em 0; padding: .8em 1.2em; border-left: 4px solid var(--accent); border-radius: 0 8px 8px 0; background: var(--shade); }
 .prose blockquote > :first-child { margin-top: 0; }
 .prose blockquote > :last-child { margin-bottom: 0; }
+/* 折りたたみ: summary より下を引用と同じ下地にする (引用と区別するため縦線は付けない) */
+.prose details[open]::details-content { padding: .8em 1.2em; border-radius: 8px; background: var(--shade); }
+.prose details > summary + * { margin-top: 0; }
+.prose details > :last-child { margin-bottom: 0; }
 /* 表: 収まらないときは表の中だけ横にスクロールする */
 .prose table { display: block; width: max-content; max-width: 100%; margin: 1em 0; overflow-x: auto; border-collapse: collapse; overflow-wrap: normal; scrollbar-width: thin; }
 .prose :is(th, td) { min-width: 4em; padding: .45em .9em; border: 1px solid var(--border); }

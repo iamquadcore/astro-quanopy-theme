@@ -314,7 +314,7 @@ npm run dev
 
 ## 機能一覧
 
-見た目と多くの機能は、[Hexo Theme Async](https://github.com/MaLuns/hexo-theme-async) と、それをフォークした hexo-theme-async-q-fork をもとに Astro で作り直したものです。
+見た目と多くの機能は、[Hexo Theme Async](https://github.com/MaLuns/hexo-theme-async) と、それをフォークした Hexo Theme Async (q-fork) をもとに Astro で作り直したものです。
 
 ### 元のテーマから引き継いだもの
 
@@ -335,7 +335,7 @@ Hexo Theme Async にあった機能です。仕組みは Astro に合わせて�
 - OGP と X (Twitter) のカード
 - Google アナリティクス
 
-hexo-theme-async-q-fork で加えた変更です。
+Hexo Theme Async (q-fork) で加えた変更です。
 
 - 記事ごとに OGP 画像を設定できる
 - サイドバーにタグを表示する
@@ -344,10 +344,10 @@ hexo-theme-async-q-fork で加えた変更です。
 
 ### Astro 版で新しく加えたもの
 
-テーマの形
+開発と確認
 
-- Astro のインテグレーションとして配布し、`quanopy({ ... })` の1か所で設定する
-- テーマの確認用サイト (`playground/`) と、記事の書き方の見え方をまとめた Markdown Preview 記事
+- `npm run dev` で開発サーバーを起動すると、`playground/` のテスト用サイトでテーマの見た目を確かめられる
+- テスト用サイトには、記事の書き方ごとの見え方をまとめた Markdown Preview 記事 (`playground/src/content/posts/sample/markdown-preview.md`) がある
 
 見た目と記事
 

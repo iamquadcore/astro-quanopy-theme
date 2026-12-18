@@ -4,6 +4,7 @@ import { excerpt, ogImage, readingMinutes, toArray, toSlug } from '../lib/posts'
 import { site } from 'virtual:quanopy/config';
 import Layout from '../layouts/Layout.astro';
 import CopyCode from '../components/CopyCode.astro';
+import Lightbox from '../components/Lightbox.astro';
 import OtherArticles from '../components/OtherArticles.astro';
 import PostMeta from '../components/PostMeta.astro';
 import PostNav from '../components/PostNav.astro';
@@ -57,6 +58,7 @@ const schema = home ? [
   <article class="prose"><Content /></article>
   <PostTerms post={post} />
   <CopyCode />
+  <Lightbox />
   <PostNav post={post} />
   <OtherArticles post={post} />
 </Layout>

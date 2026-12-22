@@ -34,7 +34,7 @@ const coverUrl = cover && typeof cover === 'string' ? asUrl(cover) : undefined;
         <Image src={cover} alt="" width={Math.min(cover.width, 1086)} sizes={cardSizes} loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : undefined} />
       )
     ) : coverUrl ? (
-      <img src={coverUrl} alt="" loading="lazy" />
+      <img src={coverUrl} alt="" loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : undefined} />
     ) : (
       <span aria-hidden="true">{category}</span>
     )}

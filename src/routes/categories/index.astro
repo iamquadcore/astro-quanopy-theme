@@ -1,12 +1,4 @@
 ---
-import Layout from '../../layouts/Layout.astro';
-import { countBy, getListedPosts } from '../../lib/posts';
-import { categoryUrl } from '../../lib/urls';
-const items = countBy(await getListedPosts(), 'categories');
+import TermIndex from '../../components/TermIndex.astro';
 ---
-<Layout title="Categories" heading="Categories" description={`カテゴリの一覧 (${items.length} 件): ${items.map(([t]) => t).join("、")}`.slice(0, 120)}>
-  <section>
-    <div class="section-head"><h2>Categories</h2><span>{String(items.length).padStart(2, '0')}</span></div>
-    <ul class="term-list">{items.map(([t, n]) => <li><a href={categoryUrl(t)}>{t}（{n}）</a></li>)}</ul>
-  </section>
-</Layout>
+<TermIndex kind="categories" title="Categories" label="カテゴリ" />

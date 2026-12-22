@@ -1,8 +1,10 @@
 import type { ImageMetadata } from 'astro';
 import { getImage } from 'astro:assets';
 import { getCollection, type CollectionEntry } from 'astro:content';
+import { toSlug } from './urls';
 
 export type Post = CollectionEntry<'posts'>;
+export type TermKind = 'tags' | 'categories';
 
 // hidden: true の記事は一覧に出さない(URL では開ける)
 export async function getListedPosts() {
@@ -39,12 +41,22 @@ export const pageCount = (total: number, per: number) => Math.max(1, Math.ceil(t
 export const toArray = (v?: string | string[]) =>
   v === undefined ? [] : Array.isArray(v) ? v : [v];
 
-export function countBy(posts: Post[], key: 'tags' | 'categories') {
+export function countBy(posts: Post[], key: TermKind) {
   const map = new Map<string, number>();
   for (const p of posts) {
     for (const v of toArray(p.data[key])) map.set(v, (map.get(v) ?? 0) + 1);
   }
   return [...map].sort(([a], [b]) => a.localeCompare(b));
+}
+
+// タグやカテゴリごとの記事。slug は URL に使う名前
+export async function groupByTerm(kind: TermKind) {
+  const all = await getListedPosts();
+  return countBy(all, kind).map(([name]) => ({
+    slug: toSlug(name),
+    name,
+    posts: all.filter((p) => toArray(p.data[kind]).includes(name)),
+  }));
 }
 
 export type OgImage = { src: string; width: number; height: number };

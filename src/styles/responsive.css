@@ -1,0 +1,45 @@
+/* 画面幅ごとの調整。ほかの指定を上書きするので最後に置く。境目の幅を変えたら PostCard.astro の sizes も合わせる */
+@media (max-width: 1200px) {
+  .header-inner { justify-content: flex-start; width: 100%; column-gap: 16px; }
+  .logo { margin-right: auto; }
+  .search-toggle { margin-right: 0; }
+  .nav-group button { justify-content: space-between; width: 100%; padding: 12px 4px; }
+  .nav-sub { padding-left: 20px; }
+  .menu-toggle { display: grid; }
+  .header nav { display: none; order: 1; flex-direction: column; flex-wrap: nowrap; justify-content: flex-start; flex-basis: 100%; gap: 0; max-height: calc(100vh - 120px); overflow-y: auto; border-top: 2px dotted var(--border); }
+  .header-inner:has(.menu-toggle[aria-expanded="true"]) nav { display: flex; }
+  .header nav a { padding: 12px 4px; }
+  .page { --sidebar-width: 270px; --page-gap: 30px; }
+  .sidebar { padding-inline: 24px; }
+  .hero-text { padding-left: 20px; }
+  .grid:not(.featured) { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 800px) {
+  :root { scroll-padding-top: 16px; }
+  .hero-bg { inset-inline: 0; }
+  .header { position: relative; top: 0; margin-inline: 10px; }
+  .page { grid-template-columns: minmax(0, 1fr); width: calc(100% - 32px); margin-top: 20px; }
+  .sidebar { display: none; }
+  .hero-text { min-height: 260px; padding: 0 0 50px; }
+  .prose { padding: 20px; }
+  .prose :is(h1:not([data-level]), [data-level="1"]) { font-size: min(var(--prose-h1), 28px); }
+  .prose :is(h2:not([data-level]), [data-level="2"]) { font-size: min(var(--prose-h2), 24px); }
+  .prose :is(h3:not([data-level]), [data-level="3"]) { font-size: min(var(--prose-h3), 20px); }
+  .post-meta { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 16px; }
+  .post-meta li { padding: 16px 6px; font-size: 12px; letter-spacing: .04em; }
+  .post-meta svg { width: 20px !important; height: 20px; margin-bottom: 6px; }
+  .post-nav { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .post-nav-newer { grid-column: auto; }
+}
+@media (max-width: 560px) {
+  .header-inner { column-gap: 6px; padding-inline: 14px; }
+  .logo { gap: 8px; font-size: 18px; }
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .archive-year { padding: 20px 16px 8px; }
+  .archive-list a { grid-template-columns: minmax(0, 1fr); gap: 2px; padding-inline: 4px; }
+  .card-row { grid-template-columns: 120px minmax(0, 1fr); gap: 14px; }
+  .card-row .card-excerpt { display: none; }
+}
+@media (max-width: 380px) {
+  .logo-mark { display: none; }
+}

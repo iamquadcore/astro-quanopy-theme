@@ -8,7 +8,7 @@ const featuredPosts = posts.slice(0, featured);
 ---
 <section>
   <SectionHead title={title} number={number} />
-  {/* 大きいカードが 1 枚だけなら 2 列分に広がる (global.css の .grid.featured > :only-child) */}
+  {/* 大きいカードが 1 枚だけなら 2 列分に広がる (cards.css の .grid.featured > :only-child) */}
   {featuredPosts.length > 0 && <div class="grid featured">{featuredPosts.map((post, i) => <PostCard post={post} priority={i === 0} wide={featuredPosts.length === 1} />)}</div>}
   <div class="grid">{posts.slice(featured).map((post) => <PostCard post={post} row />)}</div>
 </section>

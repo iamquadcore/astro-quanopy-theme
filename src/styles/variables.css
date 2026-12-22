@@ -1,0 +1,81 @@
+/* 配色: ダークが基準。ライトは同じ緑系で補完 */
+:root {
+  color-scheme: light;
+  --primary: #92ce60;
+  --accent: #356b1c;
+  --link: #356b1c; /* 記事内のリンク */
+  --text: #1f3d1f;
+  --panel: #d3e8d0e6;
+  --panel-text: #1f3d1f;
+  --bg: #f0f6ee;
+  --cover: #b5d3b1;
+  --border: #1f3d1f55;
+  --shade: #1f3d1f1a; /* 引用、表の見出し、インラインコードの下地 */
+  --mark: #f3e27a; /* マーカー */
+  --line: #1f3d1f; /* タグの縁 */
+  /* レイアウト */
+  --page-width: 1338px;
+  --sidebar-width: 294px;
+  --sidebar-height: 923px; /* サイドバーの下地の高さ。内容が多ければさらに伸びる */
+  --page-gap: 48px;
+  --hero-inset: 50px; /* 背景画像とヘッダーの左右の余白 */
+  --hero-height: 900px; /* 背景画像の全高 */
+  --fade-start: 520px; /* 記事一覧が始まるあたり */
+  /* 記事中の文字サイズ: 本文、大見出し、中見出し、小見出し */
+  --prose-size: 16px;
+  --prose-h1: 40px;
+  --prose-h2: 27px;
+  --prose-h3: 21px;
+  /* 文字の太さ: 本文 (400: 標準、500: やや太め、700: 太字)、見出し (700: 太字、800〜900: 極太)、記事中の見出し */
+  --font-weight: 500;
+  --heading-weight: 800;
+  --prose-heading-weight: 700;
+  --radius: 10px;
+  --theme-fade: .5s; /* ライトとダークの切り替えにかける時間 */
+  --page-fade: .35s; /* ページの切り替えにかける時間 */
+  --page-rise: 24px; /* 新しいページの本文が浮き上がる距離 */
+}
+:root.dark {
+  color-scheme: dark;
+  --accent: #92ce60;
+  --link: #dfd87a;
+  --text: #deffde;
+  --panel: #487448ce;
+  --panel-text: #ffffff;
+  --bg: #1d2c1e;
+  --cover: #163818;
+  --border: #ffffff55;
+  --shade: #00000033;
+  --mark: #dfd87a;
+  --line: #1d2c1e; /* --bg と同じ色。var() で参照すると切り替えの途中で色が遅れる */
+}
+
+/* 配色の変数を色として登録し、切り替えボタンを押した間だけ変数ごと滑らかに変える */
+@property --accent { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --link { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --text { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --panel { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --panel-text { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --bg { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --cover { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --border { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --line { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --shade { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --mark { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@media (prefers-reduced-motion: no-preference) {
+  :root.theme-fade {
+    transition:
+    --accent var(--theme-fade),
+    --link var(--theme-fade),
+    --text var(--theme-fade),
+    --panel var(--theme-fade),
+    --panel-text var(--theme-fade),
+    --bg var(--theme-fade),
+    --cover var(--theme-fade),
+    --border var(--theme-fade),
+    --line var(--theme-fade),
+    --shade var(--theme-fade),
+    --mark var(--theme-fade);
+  }
+  .theme-fade .theme-toggle span { transition: translate var(--theme-fade); }
+}

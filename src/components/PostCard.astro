@@ -7,9 +7,9 @@ import { postUrl } from '../lib/urls';
 // wide: 2 列分の幅に広がるカード (大きいカードが 1 枚だけのとき)
 interface Props { post: Post; row?: boolean; brief?: boolean; priority?: boolean; wide?: boolean }
 const { post, row = false, brief = false, priority = false, wide = false } = Astro.props;
-// 横長カードの画像は 198px (スマホでは 120px) で表示するので、その 2 倍までの幅だけを用意する (global.css の .card-row と合わせる)
+// 横長カードの画像は 198px (スマホでは 120px) で表示するので、その 2 倍までの幅だけを用意する (cards.css と responsive.css の .card-row と合わせる)
 const rowImage = { widths: [240, 400], sizes: '(max-width: 560px) 120px, 198px' };
-// 大きいカードの表示幅。global.css の .page (幅、サイドバー、余白) と .grid (列の数、間隔) から計算しているので、そちらを変えたら合わせる
+// 大きいカードの表示幅。layout.css の .page (幅、サイドバー、余白)、cards.css の .grid (列の数、間隔)、responsive.css から計算しているので、そちらを変えたら合わせる
 // 本文の列: 1386px 以上は 1338px - 294px - 48px = 996px、1201〜1385px は 100vw - 390px、801〜1200px は 100vw - 348px、800px 以下は 100vw - 32px
 // 2 列のときは (本文の列 - 24px) / 2。大きいカードは 560px 以下で、Other Articles (brief) は 1200px 以下で 1 列になる
 const cardSizes = wide

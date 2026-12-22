@@ -306,7 +306,7 @@ npm install
 npm run dev
 ```
 
-`playground/` のサンプルサイトが開きます。`npm run new my-post` は `playground/src/content/posts/` に記事を作ります。`npm run check` で型を検査できます。配色、レイアウト幅、背景の高さとグラデーション開始位置は `src/styles/global.css` 冒頭の変数で変えられます。
+`playground/` のサンプルサイトが開きます。`npm run new my-post` は `playground/src/content/posts/` に記事を作ります。`npm run check` で型を検査できます。配色、レイアウト幅、背景の高さとグラデーション開始位置は `src/styles/variables.css` の変数で変えられます。
 
 ## ライセンス
 

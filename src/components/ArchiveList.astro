@@ -3,8 +3,9 @@ import SectionHead from './SectionHead.astro';
 import { formatDate, type Post } from '../lib/posts';
 import { postUrl } from '../lib/urls';
 // 記事を年ごとに区切り、日付とタイトルだけを並べる
-interface Props { years: [year: string, posts: Post[]][] }
-const { years } = Astro.props;
+// allLink: すべての年の一覧へのリンクを下に付ける (1年分だけのページ用)
+interface Props { years: [year: string, posts: Post[]][]; allLink?: boolean }
+const { years, allLink = false } = Astro.props;
 ---
 {years.map(([year, posts]) => (
   <section class="archive-year">
@@ -14,6 +15,6 @@ const { years } = Astro.props;
         <li><a href={postUrl(data)}><time datetime={data.date.toISOString().slice(0, 10)}>{formatDate(data.date)}</time><span>{data.title}</span></a></li>
       ))}
     </ul>
-    <slot />
+    {allLink && <p class="archive-all"><a href="/archives/">すべての年を見る</a></p>}
   </section>
 ))}

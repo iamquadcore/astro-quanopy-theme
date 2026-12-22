@@ -9,7 +9,7 @@ const { newer, older } = await getAdjacentPosts(Astro.props.post);
 {(newer || older) && (
   <nav class="post-nav" aria-label="前後の記事">
     {older ? (
-      <a class="post-nav-older" href={postUrl(older.data)} rel="prev">
+      <a href={postUrl(older.data)} rel="prev">
         <small><Icon name="fa-solid fa-chevron-left" /> 前の記事 · {formatDate(older.data.date)}</small>
         <span>{older.data.title}</span>
       </a>

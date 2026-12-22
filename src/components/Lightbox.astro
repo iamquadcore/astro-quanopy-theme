@@ -2,7 +2,8 @@
 ---
 <dialog id="lightbox" aria-label="画像の拡大表示"><img alt="" /></dialog>
 <script>
-  // 本文の画像をクリックすると、元のサイズ(画面に収まらなければ縮小)でオーバーレイ表示する。
+  // 本文の画像をクリックすると、オーバーレイで拡大表示する(画面に収まらなければ縮小)。
+  // 出すのは本文でブラウザが選んだ画像(srcset)なので、狭い画面では元画像より小さいことがある。
   // 画像以外の場所をクリックするか Esc で閉じる。リンクの中の画像は対象外
   const box = document.querySelector<HTMLDialogElement>('#lightbox')!;
   const big = box.querySelector('img')!;

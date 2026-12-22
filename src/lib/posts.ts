@@ -49,13 +49,19 @@ export function countBy(posts: Post[], key: TermKind) {
   return [...map].sort(([a], [b]) => a.localeCompare(b));
 }
 
-// タグやカテゴリごとの記事。slug は URL に使う名前
+// タグやカテゴリごとの記事。slug は URL に使う名前。
+// 「Foo Bar」と「Foo-Bar」のように URL が同じになる名前は1つにまとめ、記事の多いほうの名前を見出しにする
 export async function groupByTerm(kind: TermKind) {
   const all = await getListedPosts();
-  return countBy(all, kind).map(([name]) => ({
-    slug: toSlug(name),
+  const names = new Map<string, string>();
+  for (const [name] of countBy(all, kind).sort(([, a], [, b]) => b - a)) {
+    const slug = toSlug(name);
+    if (!names.has(slug)) names.set(slug, name);
+  }
+  return [...names].map(([slug, name]) => ({
+    slug,
     name,
-    posts: all.filter((p) => toArray(p.data[kind]).includes(name)),
+    posts: all.filter((p) => toArray(p.data[kind]).some((t) => toSlug(t) === slug)),
   }));
 }
 

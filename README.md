@@ -20,6 +20,8 @@ npm update astro-quanopy-theme
 
 特定のバージョンに固定したいときは、`#semver:*` の代わりに `#v0.1.15` のようにタグを指定します。`#semver:^0.1.0` と書くと、0.1.x の中でいちばん新しいものになります。
 
+バージョンごとの変更点は [CHANGELOG.md](./CHANGELOG.md) にまとめています。
+
 npm が `EALLOWGIT` で止まる場合は、サイト側の `.npmrc` に `allow-git=root` を書いてください。
 
 `astro.config.mjs`

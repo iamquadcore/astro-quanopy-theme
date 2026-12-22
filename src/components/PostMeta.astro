@@ -4,7 +4,8 @@ import CalendarIcon from '../assets/icons/calendar-days.svg';
 import UserIcon from '../assets/icons/user.svg';
 import Icon from './Icon.astro';
 import { site } from 'virtual:quanopy/config';
-import { formatDate, toSlug } from '../lib/posts';
+import { formatDate } from '../lib/posts';
+import { tagUrl } from '../lib/urls';
 interface Props { date: Date; updated?: Date; minutes?: number; tags?: string[] }
 const { date, updated, minutes, tags = [] } = Astro.props;
 // 投稿日と同じ日の更新は出さない
@@ -21,7 +22,7 @@ const showUpdated = updated && formatDate(updated) !== formatDate(date);
     <Icon name="fa-regular fa-folder-open" /><span class="sr-only">タグ</span>
     {/* タグのない記事は、枠を揃えるため NONE と出す */}
     {tags.length > 0
-      ? tags.map((t, i) => <Fragment>{i > 0 && ' '}<a href={`/tags/${toSlug(t)}/`}>{t}</a></Fragment>)
+      ? tags.map((t, i) => <Fragment>{i > 0 && ' '}<a href={tagUrl(t)}>{t}</a></Fragment>)
       : <span>NONE</span>}
   </li>
   {minutes && (

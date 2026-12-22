@@ -1,0 +1,9 @@
+---
+// 1つのタグやカテゴリの記事一覧ページ
+import Layout from '../layouts/Layout.astro';
+import PostGrid from './PostGrid.astro';
+import { listDescription, type Post } from '../lib/posts';
+interface Props { name: string; label: string; posts: Post[] }
+const { name, label, posts } = Astro.props;
+---
+<Layout title={name} heading={name} description={listDescription(`「${name}」${label}`, posts)}><PostGrid title={name} posts={posts} /></Layout>

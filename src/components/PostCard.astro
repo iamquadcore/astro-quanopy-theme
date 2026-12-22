@@ -1,14 +1,15 @@
 ---
 import { Image } from 'astro:assets';
 import { asUrl, coverOf, excerpt, formatDate, plainText, toArray, type Post } from '../lib/posts';
+import { postUrl } from '../lib/urls';
 // row: 横長カード(画像が左)、brief: 書き出しを省き、タイトルを1行にする
 // priority: 一覧の先頭のカード。画像が LCP になりやすいので、すぐに優先して読み込ませる
 // wide: 2 列分の幅に広がるカード (大きいカードが 1 枚だけのとき)
 interface Props { post: Post; row?: boolean; brief?: boolean; priority?: boolean; wide?: boolean }
 const { post, row = false, brief = false, priority = false, wide = false } = Astro.props;
-// 横長カードの画像は 198px (スマホでは 120px) で表示するので、その 2 倍までの幅だけを用意する (global.css の .card-row と合わせる)
+// 横長カードの画像は 198px (スマホでは 120px) で表示するので、その 2 倍までの幅だけを用意する (cards.css と responsive.css の .card-row と合わせる)
 const rowImage = { widths: [240, 400], sizes: '(max-width: 560px) 120px, 198px' };
-// 大きいカードの表示幅。global.css の .page (幅、サイドバー、余白) と .grid (列の数、間隔) から計算しているので、そちらを変えたら合わせる
+// 大きいカードの表示幅。layout.css の .page (幅、サイドバー、余白)、cards.css の .grid (列の数、間隔)、responsive.css から計算しているので、そちらを変えたら合わせる
 // 本文の列: 1386px 以上は 1338px - 294px - 48px = 996px、1201〜1385px は 100vw - 390px、801〜1200px は 100vw - 348px、800px 以下は 100vw - 32px
 // 2 列のときは (本文の列 - 24px) / 2。大きいカードは 560px 以下で、Other Articles (brief) は 1200px 以下で 1 列になる
 const cardSizes = wide
@@ -16,7 +17,7 @@ const cardSizes = wide
   : brief
     ? '(max-width: 800px) calc(100vw - 32px), (max-width: 1200px) calc(100vw - 348px), (max-width: 1385px) calc(50vw - 207px), 486px'
     : '(max-width: 560px) calc(100vw - 32px), (max-width: 800px) calc(50vw - 28px), (max-width: 1200px) calc(50vw - 186px), (max-width: 1385px) calc(50vw - 207px), 486px';
-const { title, date, categories, permalink } = post.data;
+const { title, date, categories } = post.data;
 const cover = coverOf(post);
 const category = toArray(categories).join(' / ');
 // タグのない記事は NONE と出す (記事の上の枠と同じ)
@@ -33,14 +34,14 @@ const coverUrl = cover && typeof cover === 'string' ? asUrl(cover) : undefined;
         <Image src={cover} alt="" width={Math.min(cover.width, 1086)} sizes={cardSizes} loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : undefined} />
       )
     ) : coverUrl ? (
-      <img src={coverUrl} alt="" loading="lazy" />
+      <img src={coverUrl} alt="" loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : undefined} />
     ) : (
       <span aria-hidden="true">{category}</span>
     )}
   </div>
   <div class="card-body">
     <p class="card-category">{category}</p>
-    <h3><a href={'/' + permalink + '/'}>{title}</a></h3>
+    <h3><a href={postUrl(post.data)}>{title}</a></h3>
     {!brief && <p class="card-excerpt">{excerpt(post.body)}</p>}
     <p class="card-meta">{formatDate(date)}{!row && <Fragment> • {tagText} • {text.replace(/\s/g, '').length}</Fragment>}</p>
   </div>

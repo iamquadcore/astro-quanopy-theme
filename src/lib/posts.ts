@@ -1,8 +1,10 @@
 import type { ImageMetadata } from 'astro';
 import { getImage } from 'astro:assets';
 import { getCollection, type CollectionEntry } from 'astro:content';
+import { toSlug } from './urls';
 
 export type Post = CollectionEntry<'posts'>;
+export type TermKind = 'tags' | 'categories';
 
 // hidden: true の記事は一覧に出さない(URL では開ける)
 export async function getListedPosts() {
@@ -38,14 +40,29 @@ export const pageCount = (total: number, per: number) => Math.max(1, Math.ceil(t
 
 export const toArray = (v?: string | string[]) =>
   v === undefined ? [] : Array.isArray(v) ? v : [v];
-export const toSlug = (s: string) => s.trim().replace(/[\s_]+/g, '-');
 
-export function countBy(posts: Post[], key: 'tags' | 'categories') {
+export function countBy(posts: Post[], key: TermKind) {
   const map = new Map<string, number>();
   for (const p of posts) {
     for (const v of toArray(p.data[key])) map.set(v, (map.get(v) ?? 0) + 1);
   }
   return [...map].sort(([a], [b]) => a.localeCompare(b));
+}
+
+// タグやカテゴリごとの記事。slug は URL に使う名前。
+// 「Foo Bar」と「Foo-Bar」のように URL が同じになる名前は1つにまとめ、記事の多いほうの名前を見出しにする
+export async function groupByTerm(kind: TermKind) {
+  const all = await getListedPosts();
+  const names = new Map<string, string>();
+  for (const [name] of countBy(all, kind).sort(([, a], [, b]) => b - a)) {
+    const slug = toSlug(name);
+    if (!names.has(slug)) names.set(slug, name);
+  }
+  return [...names].map(([slug, name]) => ({
+    slug,
+    name,
+    posts: all.filter((p) => toArray(p.data[kind]).some((t) => toSlug(t) === slug)),
+  }));
 }
 
 export type OgImage = { src: string; width: number; height: number };

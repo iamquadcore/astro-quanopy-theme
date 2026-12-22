@@ -1,0 +1,23 @@
+/* タグとカテゴリの一覧 */
+.term-list { display: flex; flex-wrap: wrap; gap: 14px; margin: 0; padding: 40px; list-style: none; border-radius: var(--radius); background: var(--panel); color: var(--panel-text); backdrop-filter: blur(6px); font-weight: 600; }
+.term-list a { display: block; padding: 4px 16px; border: 1px solid var(--line); border-radius: 8px; }
+.term-list a:hover { color: var(--accent); }
+
+/* アーカイブ */
+.archive-year { padding: 30px 40px 16px; border-radius: var(--radius); background: var(--panel); color: var(--panel-text); backdrop-filter: blur(6px); }
+.archive-year + .archive-year { margin-top: 24px; }
+.archive-year .section-head { margin-bottom: 8px; color: inherit; text-shadow: none; }
+.archive-year .section-head::after { border-color: var(--border); }
+.archive-list { margin: 0; padding: 0; list-style: none; }
+.archive-list li + li { border-top: 2px dotted var(--border); }
+.archive-list a { display: grid; grid-template-columns: 90px minmax(0, 1fr); align-items: baseline; padding: 14px 8px; overflow-wrap: anywhere; }
+.archive-list a:hover { color: var(--accent); }
+.archive-list time { font-size: 13px; letter-spacing: .08em; }
+.archive-list span { font-weight: 600; line-height: 1.6; }
+.archive-all { margin: 16px 0 8px; text-align: right; }
+.archive-all a { color: var(--link); text-decoration: underline; }
+
+.pagination { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 40px; }
+.pagination a { display: grid; place-items: center; min-width: 44px; height: 44px; border-radius: 8px; background: var(--panel); color: var(--panel-text); font-weight: 700; }
+.pagination a:hover { color: var(--accent); }
+.pagination a[aria-current] { background: var(--primary); color: #1f3d1f; }

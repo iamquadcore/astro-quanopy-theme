@@ -1,0 +1,16 @@
+/* 検索 */
+.search { width: min(680px, 100% - 32px); max-height: min(80vh, 760px); margin: 10vh auto auto; padding: 0; border: 0; border-radius: var(--radius); background: linear-gradient(var(--panel), var(--panel)) var(--bg); color: var(--panel-text); box-shadow: 0 8px 30px #0008; }
+.search::backdrop { background: #000a; }
+.search-box { display: flex; flex-direction: column; max-height: inherit; padding: 24px; }
+.search-head { display: flex; gap: 10px; }
+.search-head input { flex: 1; min-width: 0; padding: 10px 14px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text); font: inherit; }
+.search-head button { width: 46px; border: 0; border-radius: 8px; background: none; color: inherit; font-size: 20px; cursor: pointer; }
+.search-status { margin: 10px 0 0; font-size: 13px; }
+.search-status:empty, .search-results:empty { display: none; }
+.search-results { margin: 10px 0 0; padding: 0; overflow-y: auto; list-style: none; scrollbar-width: thin; scrollbar-color: var(--accent) transparent; }
+.search-results li + li { border-top: 2px dotted var(--border); }
+.search-results a { display: grid; gap: 2px; padding: 12px 8px; overflow-wrap: anywhere; }
+.search-results a:hover, .search-results a:focus-visible { background: #0002; outline-offset: -2px; }
+.search-results strong { font-weight: var(--heading-weight); line-height: 1.5; }
+.search-results small { font-size: 12px; letter-spacing: .08em; }
+.search-results span { font-size: 13px; line-height: 1.6; }

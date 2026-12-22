@@ -12,7 +12,5 @@ const { year } = Astro.params as { year: string };
 const { posts } = Astro.props;
 ---
 <Layout title={`Archives: ${year}`} heading={year} description={listDescription(`${year} 年`, posts)}>
-  <ArchiveList years={[[year, posts]]}>
-    <p class="archive-all"><a href="/archives/">すべての年を見る</a></p>
-  </ArchiveList>
+  <ArchiveList years={[[year, posts]]} allLink />
 </Layout>

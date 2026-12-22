@@ -1,0 +1,64 @@
+---
+// <head> のうち、検索エンジンと共有カード (OGP、X) 向けの情報とページのタイトル
+import { site } from 'virtual:quanopy/config';
+import { canonicalUrl } from '../lib/canonical';
+import { asOgImage, type OgImage } from '../lib/posts';
+import { siteSchema, type SchemaNode } from '../lib/schema';
+import { homeUrl } from '../lib/urls';
+interface Props {
+  title?: string;
+  description?: string;
+  image?: OgImage;
+  type?: 'website' | 'article';
+  noindex?: boolean;
+  /** 記事ページの情報。OGP の article:* に使う */
+  article?: { published: Date; modified?: Date; tags: string[] };
+  /** ページ固有の構造化データ (JSON-LD のノード) */
+  schema?: SchemaNode[];
+}
+const { title, description = site.description, type = 'website', noindex = false, article } = Astro.props;
+// 404 と noindex のページは検索結果に出さないので、正規 URL も示さない
+const notFound = /^\/404(\/|\.html)?$/.test(Astro.url.pathname.replace(import.meta.env.BASE_URL.replace(/\/$/, ''), ''));
+const robotsNoindex = noindex || notFound;
+const canonical = robotsNoindex ? undefined : canonicalUrl(Astro.url.pathname, Astro.site);
+const image = Astro.props.image ?? (site.ogImage ? asOgImage(site.ogImage) : undefined);
+const imageUrl = image && new URL(image.src, Astro.site ?? Astro.url).href;
+const shareTitle = title ?? site.title;
+
+// 構造化データ。URL は絶対 URL でなければならないので、site が未設定なら出さない
+const home = homeUrl(Astro.site);
+const schema = home && !robotsNoindex ? [...(canonical?.href === home ? siteSchema(home) : []), ...(Astro.props.schema ?? [])] : [];
+const jsonLd = schema.length > 0 && JSON.stringify({ '@context': 'https://schema.org', '@graph': schema }).replace(/</g, '\\u003c');
+---
+{site.feed && home && <link rel="alternate" type="application/atom+xml" title={site.title} href={new URL('atom.xml', home).href} />}
+<meta name="description" content={description} />
+{robotsNoindex && <meta name="robots" content="noindex" />}
+{canonical && <link rel="canonical" href={canonical.href} />}
+<meta property="og:type" content={type} />
+<meta property="og:site_name" content={site.title} />
+<meta property="og:title" content={shareTitle} />
+<meta property="og:description" content={description} />
+{canonical && <meta property="og:url" content={canonical.href} />}
+{image && (<Fragment>
+  <meta property="og:image" content={imageUrl} />
+  <meta property="og:image:alt" content={shareTitle} />
+  <meta property="og:image:width" content={String(image.width)} />
+  <meta property="og:image:height" content={String(image.height)} />
+  <meta name="twitter:image" content={imageUrl} />
+  <meta name="twitter:image:alt" content={shareTitle} />
+</Fragment>)}
+<meta name="twitter:title" content={shareTitle} />
+<meta name="twitter:description" content={description} />
+{site.twitter && (<Fragment>
+  <meta name="twitter:site" content={site.twitter} />
+  <meta name="twitter:creator" content={site.twitter} />
+</Fragment>)}
+{article && (<Fragment>
+  <meta property="article:published_time" content={article.published.toISOString()} />
+  {article.modified && <meta property="article:modified_time" content={article.modified.toISOString()} />}
+  <meta property="article:author" content={site.author.name} />
+  {article.tags.map((t) => <meta property="article:tag" content={t} />)}
+</Fragment>)}
+{jsonLd && <script type="application/ld+json" set:html={jsonLd} />}
+<meta name="twitter:card" content={image ? 'summary_large_image' : 'summary'} />
+<title>{title ? title + ' | ' + site.title : site.title}</title>

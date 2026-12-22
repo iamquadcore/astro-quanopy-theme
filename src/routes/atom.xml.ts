@@ -1,6 +1,7 @@
 import type { APIContext } from 'astro';
 import { site } from 'virtual:quanopy/config';
 import { excerpt, getListedPosts, toArray } from '../lib/posts';
+import { postUrl } from '../lib/urls';
 
 const esc = (s: string) =>
   s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' })[c]!);
@@ -14,7 +15,7 @@ export async function GET({ site: origin }: APIContext) {
   const updated = posts.reduce((t, p) => Math.max(t, (p.data.updated ?? p.data.date).valueOf()), 0);
 
   const entries = posts.map(({ data, body }) => {
-    const url = new URL(`${data.permalink}/`, home).href;
+    const url = new URL(postUrl(data).slice(1), home).href;
     const summary = data.description || excerpt(body, 200);
     return [
       '  <entry>',

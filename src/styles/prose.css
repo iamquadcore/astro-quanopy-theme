@@ -1,0 +1,76 @@
+.prose { padding: 40px; font-size: var(--prose-size); border-radius: var(--radius); background: var(--panel); color: var(--panel-text); backdrop-filter: blur(6px); overflow-wrap: anywhere; }
+.prose :is(h1, h2, h3, h4, h5, h6) { font-weight: var(--prose-heading-weight); }
+/* 見出しの見た目は Markdown で書いたレベルで決める (# が大見出し、## が中見出し、### が小見出し)。
+   本文に # があるとタグは1段下がる (demoteHeadings) ので、そのときは元のレベル (data-level) を見る */
+.prose :is(h1:not([data-level]), [data-level="1"]) { font-size: var(--prose-h1); line-height: 1.4; }
+.prose :is(h2:not([data-level]), [data-level="2"]) { font-size: var(--prose-h2); line-height: 1.4; }
+.prose :is(h3:not([data-level]), [data-level="3"]) { font-size: var(--prose-h3); line-height: 1.4; }
+.prose :is(h4:not([data-level]), h5:not([data-level]), h6:not([data-level]), [data-level="4"], [data-level="5"], [data-level="6"]) { margin-block: 1.6em 1em; font-size: var(--prose-size); line-height: 1.4; }
+.prose :is(h4:not([data-level]), [data-level="4"]) { font-size: calc(var(--prose-size) * 1.125); }
+.prose :is(h6:not([data-level]), [data-level="6"]) { font-size: calc(var(--prose-size) * .9); opacity: .85; }
+/* 大見出しと中見出し: 薄い全幅の線に、左端の短いバーを重ねる。マウスを乗せるとバーが伸びる */
+.prose :is(h1:not([data-level]), h2:not([data-level]), [data-level="1"], [data-level="2"]) { position: relative; padding-bottom: .35em; border-bottom: 1px solid var(--border); }
+.prose :is(h1:not([data-level]), h2:not([data-level]), [data-level="1"], [data-level="2"])::after { content: ""; position: absolute; left: 0; bottom: -3px; width: 1.2em; height: 5px; border-radius: 5px; background: var(--accent); transition: width .4s ease; }
+.prose :is(h1:not([data-level]), h2:not([data-level]), [data-level="1"], [data-level="2"]):hover::after { width: 2.4em; }
+/* 小見出しの下線は文字のある幅だけ */
+.prose :is(h3:not([data-level]), [data-level="3"]) { width: fit-content; padding-bottom: .2em; border-bottom: 2px solid var(--accent); }
+/* 目次: 本文に手書きしたリストを rehype-toc-list が nav.toc にする */
+.prose .toc { width: fit-content; min-width: min(360px, 100%); margin: 1.4em 0; padding: 18px 28px; border: 1px solid var(--border); border-radius: var(--radius); line-height: 1.7; }
+.prose .toc-title { display: flex; align-items: center; gap: 10px; margin: 0 0 .4em; font-weight: var(--prose-heading-weight); letter-spacing: .08em; }
+.prose .toc-title::before { content: ""; width: 5px; height: 1.1em; border-radius: 5px; background: var(--accent); }
+.prose .toc ul { margin: 0; padding: 0 0 0 1.2em; list-style: disc; }
+/* 入れ子の縦線は、親の項目の点の真下に置く */
+.prose .toc ul ul { margin-left: -1em; padding-left: 2.2em; border-left: 2px solid var(--border); list-style: circle; }
+.prose .toc li p { margin-block: 0; }
+.prose .toc a { display: block; padding: .2em 0; color: inherit; text-decoration: none; }
+.prose .toc a:hover { color: var(--accent); }
+.prose > :first-child { margin-top: 0; }
+.prose code { font-size: .85em; }
+/* 強調 (** と <strong>) は少し大きくする。見出しと表の見出しの中はそのまま */
+.prose strong { font-size: 1.1em; }
+.prose :is(h1, h2, h3, h4, h5, h6, th) strong { font-size: inherit; }
+.prose :not(pre) > code { padding: .15em .4em; border-radius: 5px; background: var(--shade); box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.prose kbd { padding: .1em .45em; border: 1px solid var(--border); border-bottom-width: 3px; border-radius: 5px; background: var(--shade); font-size: .85em; }
+.prose mark { padding: 0 .2em; border-radius: 3px; background: var(--mark); color: #1f2c14; }
+.prose blockquote { margin: 1em 0; padding: .8em 1.2em; border-left: 4px solid var(--accent); border-radius: 0 8px 8px 0; background: var(--shade); }
+.prose blockquote > :first-child { margin-top: 0; }
+.prose blockquote > :last-child { margin-bottom: 0; }
+/* 折りたたみ: summary より下を引用と同じ下地にする (引用と区別するため縦線は付けない) */
+.prose details[open]::details-content { padding: .8em 1.2em; border-radius: 8px; background: var(--shade); }
+.prose details > summary + * { margin-top: 0; }
+.prose details > :last-child { margin-bottom: 0; }
+/* 表: 収まらないときは表の中だけ横にスクロールする */
+.prose table { display: block; width: max-content; max-width: 100%; margin: 1em 0; overflow-x: auto; border-collapse: collapse; overflow-wrap: normal; scrollbar-width: thin; }
+.prose :is(th, td) { min-width: 4em; padding: .45em .9em; border: 1px solid var(--border); }
+.prose th { background: var(--shade); white-space: nowrap; }
+.prose td:first-child { min-width: 5.5em; }
+.prose .contains-task-list { padding-left: .3em; list-style: none; }
+.prose .contains-task-list .contains-task-list { padding-left: 1.6em; }
+.prose .task-list-item input { appearance: none; position: relative; width: 1.1em; height: 1.1em; margin: 0 .5em 0 0; border: 2px solid currentColor; border-radius: 4px; vertical-align: -.18em; }
+.prose .task-list-item input:checked { border-color: var(--accent); background: var(--accent); }
+.prose .task-list-item input:checked::after { content: ""; position: absolute; left: .26em; top: .02em; width: .25em; height: .55em; border: solid var(--bg); border-width: 0 2px 2px 0; rotate: 45deg; }
+/* 注釈 */
+.prose .footnotes { margin-top: 3em; padding-top: 1em; border-top: 2px dotted var(--border); font-size: .9em; }
+.prose .footnotes > :is(h2, h3) { margin: 0 0 .6em; padding: 0; border: 0; font-size: var(--prose-size); }
+.prose .footnotes > :is(h2, h3)::after { content: none; }
+.prose .footnotes li p { margin: .4em 0; }
+.prose sup { line-height: 0; }
+.prose a { color: var(--link); text-decoration: underline; }
+.prose img { display: block; max-width: 100%; height: auto; margin: 1em auto 1em 0; }
+.prose .img-center { margin-inline: auto; }
+.prose .img-right { margin-inline: auto 0; }
+/* <div class="image-row"> で囲んだ画像は横に並べる。高さが違うときは上辺をそろえ、狭い画面では縮める */
+.prose .image-row > p { display: flex; justify-content: center; align-items: flex-start; gap: 12px; }
+.prose .image-row img { min-width: 0; margin-inline: 0; }
+.prose pre { overflow-x: auto; padding: 16px; border-radius: var(--radius); }
+/* コードブロック: 言語名とコピーボタンの下に線を引き、その下にコード */
+.code-box { margin: 1em 0; border-radius: var(--radius); background: #24292e; color: #d5dce3; overflow: hidden; }
+.prose .code-box pre { margin: 0; border-radius: 0; }
+.code-head { display: flex; align-items: center; justify-content: space-between; min-height: 40px; padding: 0 6px 0 16px; border-bottom: 1px solid #ffffff2e; }
+.code-lang { font-size: 13px; font-weight: 600; letter-spacing: .04em; }
+.code-box button { display: grid; place-items: center; width: 34px; height: 34px; padding: 0; border: 0; border-radius: 8px; background: none; color: inherit; font-size: 14px; cursor: pointer; }
+.code-box button:hover, .code-box button.done { color: #92ce60; }
+.code-box :focus-visible { outline-offset: -2px; }
+.prose .astro-code span[style*="#6A737D"] { color: #a3b1bd !important; } /* コメント */
+.prose iframe { max-width: 100%; border: 0; }
+.prose iframe:is([src*="youtube"], [width="560"][height="315"]) { height: auto; aspect-ratio: 16 / 9; }

@@ -1,15 +1,10 @@
 ---
-import Layout from '../../layouts/Layout.astro';
-import PostGrid from '../../components/PostGrid.astro';
-import { countBy, getListedPosts, listDescription, toArray, toSlug } from '../../lib/posts';
+import TermPage from '../../components/TermPage.astro';
+import { groupByTerm } from '../../lib/posts';
 
 export async function getStaticPaths() {
-  const all = await getListedPosts();
-  return countBy(all, 'categories').map(([name]) => ({
-    params: { category: toSlug(name) },
-    props: { name, posts: all.filter((x) => toArray(x.data.categories).includes(name)) },
-  }));
+  return (await groupByTerm('categories')).map(({ slug, name, posts }) => ({ params: { category: slug }, props: { name, posts } }));
 }
 const { name, posts } = Astro.props;
 ---
-<Layout title={name} heading={name} description={listDescription(`「${name}」カテゴリ`, posts)}><PostGrid title={name} posts={posts} /></Layout>
+<TermPage name={name} label="カテゴリ" posts={posts} />

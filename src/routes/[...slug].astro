@@ -2,7 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import { excerpt, ogImage, readingMinutes, toArray } from '../lib/posts';
 import { articleSchema } from '../lib/schema';
-import { homeUrl } from '../lib/urls';
+import { homeUrl, postPath } from '../lib/urls';
 import Layout from '../layouts/Layout.astro';
 import ProseTools from '../components/ProseTools.astro';
 import OtherArticles from '../components/OtherArticles.astro';
@@ -12,7 +12,7 @@ import PostTerms from '../components/PostTerms.astro';
 
 export async function getStaticPaths() {
   const posts = await getCollection('posts');
-  return posts.map((post) => ({ params: { slug: post.data.permalink }, props: { post } }));
+  return posts.map((post) => ({ params: { slug: postPath(post.data) }, props: { post } }));
 }
 
 const { post } = Astro.props;

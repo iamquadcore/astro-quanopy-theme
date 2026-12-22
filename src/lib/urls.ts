@@ -5,7 +5,9 @@
 export const toSlug = (s: string) =>
   s.trim().replace(/[\s_]+/g, '-').replace(/#/g, '-sharp').replace(/[/?%\\]+/g, '-');
 
-export const postUrl = ({ permalink }: { permalink: string }) => `/${permalink}/`;
+// permalink の前後に / を書いても書かなくても同じ URL にする
+export const postPath = ({ permalink }: { permalink: string }) => permalink.replace(/^\/+|\/+$/g, '');
+export const postUrl = (data: { permalink: string }) => `/${postPath(data)}/`;
 export const tagUrl = (name: string) => `/tags/${toSlug(name)}/`;
 export const categoryUrl = (name: string) => `/categories/${toSlug(name)}/`;
 

@@ -1,8 +1,8 @@
 ---
 import { getCollection, render } from 'astro:content';
 import { excerpt, ogImage, readingMinutes, toArray } from '../lib/posts';
-import { categoryUrl } from '../lib/urls';
-import { site } from 'virtual:quanopy/config';
+import { articleSchema } from '../lib/schema';
+import { homeUrl } from '../lib/urls';
 import Layout from '../layouts/Layout.astro';
 import ProseTools from '../components/ProseTools.astro';
 import OtherArticles from '../components/OtherArticles.astro';
@@ -23,35 +23,11 @@ const image = await ogImage(post);
 const tags = toArray(post.data.tags);
 const category = toArray(post.data.categories)[0];
 
-// 構造化データ: 記事 (BlogPosting) とパンくず (BreadcrumbList)
-const home = Astro.site && new URL(import.meta.env.BASE_URL, Astro.site).href;
-const url = home && new URL(Astro.url.pathname, Astro.site).href;
-const abs = (path: string) => home && new URL(path.replace(/^\//, ''), home).href;
-const schema = home ? [
-  {
-    '@type': 'BlogPosting',
-    '@id': url + '#article',
-    mainEntityOfPage: url,
-    headline: title,
-    ...(description && { description }),
-    ...(image && { image: new URL(image.src, home).href }),
-    datePublished: date.toISOString(),
-    dateModified: (updated ?? date).toISOString(),
-    author: { '@id': home + '#author', '@type': 'Person', name: site.author.name, url: home },
-    publisher: { '@id': home + '#author' },
-    inLanguage: 'ja',
-    ...(tags.length && { keywords: tags.join(', ') }),
-    ...(category && { articleSection: category }),
-  },
-  {
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { name: 'Home', item: home },
-      ...(category ? [{ name: category, item: abs(categoryUrl(category)) }] : []),
-      { name: title, item: url },
-    ].map((x, i) => ({ '@type': 'ListItem', position: i + 1, ...x })),
-  },
-] : [];
+const home = homeUrl(Astro.site);
+const schema = home ? articleSchema(home, {
+  url: new URL(Astro.url.pathname, Astro.site).href,
+  title, description, image: image?.src, published: date, modified: updated, tags, category,
+}) : [];
 ---
 <Layout title={title} heading={title} description={description} image={image} type="article" noindex={post.data.hidden} article={{ published: date, modified: updated, tags }} schema={schema}>
   <PostMeta date={date} updated={updated} minutes={readingMinutes(post.body)} tags={tags} />

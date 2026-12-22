@@ -6,3 +6,6 @@ export const toSlug = (s: string) => s.trim().replace(/[\s_]+/g, '-');
 export const postUrl = ({ permalink }: { permalink: string }) => `/${permalink}/`;
 export const tagUrl = (name: string) => `/tags/${toSlug(name)}/`;
 export const categoryUrl = (name: string) => `/categories/${toSlug(name)}/`;
+
+/** サイトのトップの絶対 URL。astro.config の site が未設定なら undefined */
+export const homeUrl = (origin: URL | undefined) => origin && new URL(import.meta.env.BASE_URL, origin).href;

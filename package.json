@@ -3,7 +3,7 @@
   "description": "An Astro blog theme with a sidebar and two-column post cards.",
   "type": "module",
   "private": true,
-  "version": "0.1.14",
+  "version": "0.1.15",
   "license": "MIT",
   "keywords": [
     "astro",

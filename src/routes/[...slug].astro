@@ -4,8 +4,7 @@ import { excerpt, ogImage, readingMinutes, toArray } from '../lib/posts';
 import { categoryUrl } from '../lib/urls';
 import { site } from 'virtual:quanopy/config';
 import Layout from '../layouts/Layout.astro';
-import CopyCode from '../components/CopyCode.astro';
-import Lightbox from '../components/Lightbox.astro';
+import ProseTools from '../components/ProseTools.astro';
 import OtherArticles from '../components/OtherArticles.astro';
 import PostMeta from '../components/PostMeta.astro';
 import PostNav from '../components/PostNav.astro';
@@ -58,8 +57,7 @@ const schema = home ? [
   <PostMeta date={date} updated={updated} minutes={readingMinutes(post.body)} tags={tags} />
   <article class="prose"><Content /></article>
   <PostTerms post={post} />
-  <CopyCode />
-  <Lightbox />
+  <ProseTools />
   <PostNav post={post} />
   <OtherArticles post={post} />
 </Layout>

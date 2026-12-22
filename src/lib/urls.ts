@@ -1,0 +1,8 @@
+// サイト内のページの URL。リンクはここの関数で作り、文字列で組み立てない
+
+// タグやカテゴリの名前を URL に使う形にする
+export const toSlug = (s: string) => s.trim().replace(/[\s_]+/g, '-');
+
+export const postUrl = ({ permalink }: { permalink: string }) => `/${permalink}/`;
+export const tagUrl = (name: string) => `/tags/${toSlug(name)}/`;
+export const categoryUrl = (name: string) => `/categories/${toSlug(name)}/`;

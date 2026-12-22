@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import { asUrl, coverOf, excerpt, formatDate, plainText, toArray, type Post } from '../lib/posts';
+import { postUrl } from '../lib/urls';
 // row: 横長カード(画像が左)、brief: 書き出しを省き、タイトルを1行にする
 // priority: 一覧の先頭のカード。画像が LCP になりやすいので、すぐに優先して読み込ませる
 // wide: 2 列分の幅に広がるカード (大きいカードが 1 枚だけのとき)
@@ -16,7 +17,7 @@ const cardSizes = wide
   : brief
     ? '(max-width: 800px) calc(100vw - 32px), (max-width: 1200px) calc(100vw - 348px), (max-width: 1385px) calc(50vw - 207px), 486px'
     : '(max-width: 560px) calc(100vw - 32px), (max-width: 800px) calc(50vw - 28px), (max-width: 1200px) calc(50vw - 186px), (max-width: 1385px) calc(50vw - 207px), 486px';
-const { title, date, categories, permalink } = post.data;
+const { title, date, categories } = post.data;
 const cover = coverOf(post);
 const category = toArray(categories).join(' / ');
 // タグのない記事は NONE と出す (記事の上の枠と同じ)
@@ -40,7 +41,7 @@ const coverUrl = cover && typeof cover === 'string' ? asUrl(cover) : undefined;
   </div>
   <div class="card-body">
     <p class="card-category">{category}</p>
-    <h3><a href={'/' + permalink + '/'}>{title}</a></h3>
+    <h3><a href={postUrl(post.data)}>{title}</a></h3>
     {!brief && <p class="card-excerpt">{excerpt(post.body)}</p>}
     <p class="card-meta">{formatDate(date)}{!row && <Fragment> • {tagText} • {text.replace(/\s/g, '').length}</Fragment>}</p>
   </div>

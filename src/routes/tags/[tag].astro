@@ -1,7 +1,8 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import PostGrid from '../../components/PostGrid.astro';
-import { countBy, getListedPosts, listDescription, toArray, toSlug } from '../../lib/posts';
+import { countBy, getListedPosts, listDescription, toArray } from '../../lib/posts';
+import { toSlug } from '../../lib/urls';
 
 export async function getStaticPaths() {
   const all = await getListedPosts();

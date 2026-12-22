@@ -38,7 +38,6 @@ export const pageCount = (total: number, per: number) => Math.max(1, Math.ceil(t
 
 export const toArray = (v?: string | string[]) =>
   v === undefined ? [] : Array.isArray(v) ? v : [v];
-export const toSlug = (s: string) => s.trim().replace(/[\s_]+/g, '-');
 
 export function countBy(posts: Post[], key: 'tags' | 'categories') {
   const map = new Map<string, number>();

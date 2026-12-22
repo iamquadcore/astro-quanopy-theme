@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
-import { excerpt, ogImage, readingMinutes, toArray, toSlug } from '../lib/posts';
+import { excerpt, ogImage, readingMinutes, toArray } from '../lib/posts';
+import { categoryUrl } from '../lib/urls';
 import { site } from 'virtual:quanopy/config';
 import Layout from '../layouts/Layout.astro';
 import CopyCode from '../components/CopyCode.astro';
@@ -47,7 +48,7 @@ const schema = home ? [
     '@type': 'BreadcrumbList',
     itemListElement: [
       { name: 'Home', item: home },
-      ...(category ? [{ name: category, item: abs(`/categories/${toSlug(category)}/`) }] : []),
+      ...(category ? [{ name: category, item: abs(categoryUrl(category)) }] : []),
       { name: title, item: url },
     ].map((x, i) => ({ '@type': 'ListItem', position: i + 1, ...x })),
   },

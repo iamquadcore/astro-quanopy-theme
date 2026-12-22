@@ -1,0 +1,6 @@
+---
+// 節の見出し。右端に件数などの数を2桁で出す。href を渡すと見出しがリンクになる
+interface Props { title: string; number: number; href?: string }
+const { title, number, href } = Astro.props;
+---
+<div class="section-head"><h2>{href ? <a href={href}>{title}</a> : title}</h2><span>{String(number).padStart(2, '0')}</span></div>

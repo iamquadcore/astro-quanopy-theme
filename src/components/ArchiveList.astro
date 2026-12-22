@@ -1,4 +1,5 @@
 ---
+import SectionHead from './SectionHead.astro';
 import { formatDate, type Post } from '../lib/posts';
 import { postUrl } from '../lib/urls';
 // 記事を年ごとに区切り、日付とタイトルだけを並べる
@@ -7,7 +8,7 @@ const { years } = Astro.props;
 ---
 {years.map(([year, posts]) => (
   <section class="archive-year">
-    <div class="section-head"><h2><a href={`/archives/${year}/`}>{year}</a></h2><span>{String(posts.length).padStart(2, '0')}</span></div>
+    <SectionHead title={year} number={posts.length} href={`/archives/${year}/`} />
     <ul class="archive-list">
       {posts.map(({ data }) => (
         <li><a href={postUrl(data)}><time datetime={data.date.toISOString().slice(0, 10)}>{formatDate(data.date)}</time><span>{data.title}</span></a></li>

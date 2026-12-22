@@ -1,6 +1,7 @@
 ---
 // タグやカテゴリの一覧ページ。名前と記事数を並べる
 import Layout from '../layouts/Layout.astro';
+import SectionHead from './SectionHead.astro';
 import { countBy, getListedPosts, type TermKind } from '../lib/posts';
 import { categoryUrl, tagUrl } from '../lib/urls';
 interface Props { kind: TermKind; title: string; label: string }
@@ -10,7 +11,7 @@ const urlOf = kind === 'tags' ? tagUrl : categoryUrl;
 ---
 <Layout title={title} heading={title} description={`${label}の一覧 (${items.length} 件): ${items.map(([t]) => t).join("、")}`.slice(0, 120)}>
   <section>
-    <div class="section-head"><h2>{title}</h2><span>{String(items.length).padStart(2, '0')}</span></div>
+    <SectionHead title={title} number={items.length} />
     <ul class="term-list">{items.map(([t, n]) => <li><a href={urlOf(t)}>{t}（{n}）</a></li>)}</ul>
   </section>
 </Layout>
